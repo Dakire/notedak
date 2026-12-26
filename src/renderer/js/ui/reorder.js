@@ -294,6 +294,13 @@ export function initReorder() {
   });
   // Un clic alors qu'un glisser semble encore en cours : sa fin n'est jamais arrivée, on repart d'un état propre.
   document.addEventListener('pointerdown', () => { if (drag) endDrag(); }, true);
+  // Quand l'élément sous le curseur change (carte animée comprise), le navigateur envoie d'abord dragenter : sans
+  // réponse, il refuse le dépôt si on lâche à cet instant, et le déplacement était perdu. Mêmes conditions que dragover.
+  document.addEventListener('dragenter', e => {
+    if (!drag || !e.target.closest) return;
+    const ok = zoneAt(e, drag.kind) || e.target.closest(`.${drag.kind}`) || (drag.kind === 'task' && e.target.closest('.col, [data-col-tab]')) || (drag.live && e.target.closest('#list'));
+    if (ok) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }
+  });
   document.addEventListener('dragover', e => {
     if (!drag) return;
     drag.last = drag.over = Date.now();

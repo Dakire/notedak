@@ -156,6 +156,25 @@ test('lot030 glisser : la carte prend sa place en direct, l’ordre montré est 
   } finally { await closeApp(app); }
 });
 
+test('lot032 glisser : lâcher à l’instant où un autre élément passe sous le curseur (carte animée) garde la place montrée', async () => {
+  const { app, page, get, errors } = await start({ tasks: [task('a', 1), task('b', 2), task('c', 3), task('d', 4)] });
+  try {
+    await page.click('[data-tab=tasks]');
+    await page.locator('.viewseg').waitFor();
+    await drag(page, '.task[data-id=d]', '.task[data-id=b]', 0.2, async (x, y) => {
+      await waitFor(async () => { await page.mouse.move(x, y); await page.mouse.move(x + 1, y); return (await ids(page, '#list .task')) === 'a,d,b,c'; });
+      await page.waitForTimeout(300); // animation finie
+      await page.mouse.move(x, y); await page.mouse.move(x + 1, y);
+      // Comme une carte en mouvement : l'élément sous le curseur change sans que la souris bouge, puis on lâche.
+      await page.evaluate(() => { document.querySelector('.task[data-id=d]').style.transform = 'translateY(300px)'; });
+      await page.waitForTimeout(50);
+    });
+    await waitFor(() => get('tasks', 'd').order < get('tasks', 'b').order && get('tasks', 'd').order > get('tasks', 'a').order);
+    assert.equal(await ids(page, '#list .task'), 'a,d,b,c');
+    assert.deepEqual(errors, []);
+  } finally { await closeApp(app); }
+});
+
 test('lot030 notes : deux colonnes par défaut, une seule sur réglage, davantage si le panneau est large', async () => {
   const { app, page, dir, errors } = await start({ notes: ['a', 'b', 'c', 'd', 'e'].map((x, i) => note(x, i, { body: 'mot '.repeat(8 * (i + 1)) })) });
   try {
