@@ -5,6 +5,9 @@ Règle de versionnement : on incrémente à chaque lot de corrections/fonctionna
 ## Hors version
 - Licence **MIT** (fichier `LICENSE`, champ `license` du `package.json`) ; documentation mise à jour (fonctions détaillées, sécurité, données, publication).
 
+## 0.3.3
+- **Electron 45.8.2** (au lieu de 45.6.1) : Chromium 156.0.8078.159, Node.js 24.24.0 et 215 correctifs repris de Chromium et de ses composants. Aucun changement dans NoteDak.
+
 ## 0.3.2
 - **NoteDock devient NoteDak** : application, installateurs, textes (9 langues) et noms des fichiers exportés. Rien à refaire : le dossier de données garde son nom (`NoteDock`), la mise à jour remplace l'ancienne version, le lancement au démarrage est repris (Windows) et le dossier Google Drive existant reste utilisé.
 - Dépôt GitHub : `Dakire/notedak` (les anciennes adresses sont redirigées, y compris pour la mise à jour automatique).
