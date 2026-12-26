@@ -215,7 +215,7 @@ test('people-api : résultats normalisés, échauffement unique, requête vide i
   stop(server);
 });
 
-test('drive-api + moteur : dossier NoteDock créé une fois, fichiers .md multipart, relecture, corbeille (faux serveur HTTP)', async () => {
+test('drive-api + moteur : dossier NoteDak créé une fois, fichiers .md multipart, relecture, corbeille (faux serveur HTTP)', async () => {
   const { runDriveSync } = await import('../../src/renderer/js/core/dsync.js');
   const { createDriveApi } = require('../../src/main/google/drive-api');
   const files = new Map(); let n = 0, folderCreated = 0; const log = [];
@@ -226,10 +226,11 @@ test('drive-api + moteur : dossier NoteDock créé une fois, fichiers .md multip
     log.push(`${req.method} ${u.pathname}`);
     if (u.pathname === '/drive/files' && req.method === 'GET') {
       const q = u.searchParams.get('q');
+      if (q.includes("mimeType = 'application/vnd.google-apps.folder'")) assert.ok(q.includes("(name = 'NoteDak' or name = 'NoteDock')"), 'dossier créé sous l’ancien nom retrouvé');
       if (q.includes("mimeType = 'application/vnd.google-apps.folder'")) return json(res, 200, { files: files.has('FOLD') ? [{ id: 'FOLD' }] : [] });
       return json(res, 200, { files: [...files.values()].filter(f => f.parent === 'FOLD' && !f.trashed).map(meta) });
     }
-    if (u.pathname === '/drive/files' && req.method === 'POST') { folderCreated++; files.set('FOLD', { id: 'FOLD', name: 'NoteDock', content: '' }); return json(res, 200, { id: 'FOLD' }); }
+    if (u.pathname === '/drive/files' && req.method === 'POST') { assert.equal(JSON.parse(body).name, 'NoteDak'); folderCreated++; files.set('FOLD', { id: 'FOLD', name: 'NoteDak', content: '' }); return json(res, 200, { id: 'FOLD' }); }
     if (u.pathname === '/upload/files' || (m = u.pathname.match(/^\/upload\/files\/([\w-]+)$/))) {
       assert.match(req.headers['content-type'], /^multipart\/related; boundary=/);
       const parts = body.split(/--nd[0-9a-f]+(?:--)?\r\n?/).filter(p => p.trim());

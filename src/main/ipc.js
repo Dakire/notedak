@@ -124,7 +124,7 @@ function registerIpc({ attachments, Notification, ipcMain, dialog, shell, app, s
 
   handle('file:export', async (_e, name, content) => {
     if (typeof content !== 'string' || content.length > storage.MAX_BYTES) throw new Error('Contenu invalide');
-    const r = await dialog.showSaveDialog(getWindow(), { defaultPath: safeName(name, 'notedock.txt') });
+    const r = await dialog.showSaveDialog(getWindow(), { defaultPath: safeName(name, 'notedak.txt') });
     if (r.canceled || !r.filePath) return false;
     await fs.promises.writeFile(r.filePath, content);
     return true;
@@ -156,7 +156,7 @@ function registerIpc({ attachments, Notification, ipcMain, dialog, shell, app, s
     if (!Array.isArray(ids) || ids.length > EXPORT_IDS_MAX) throw new Error('Liste de pièces jointes invalide');
     const { files, missing } = await attachments.collect(ids);
     const zip = writeZip([{ name: 'data.json', data: Buffer.from(json, 'utf8') }, ...files.map(f => ({ name: `attachments/${f.name}`, data: f.data }))]);
-    const r = await dialog.showSaveDialog(getWindow(), { defaultPath: safeName(name, 'notedock.zip').replace(/(\.zip)?$/i, '.zip'), filters: [{ name: tr('Archive ZIP'), extensions: ['zip'] }] });
+    const r = await dialog.showSaveDialog(getWindow(), { defaultPath: safeName(name, 'notedak.zip').replace(/(\.zip)?$/i, '.zip'), filters: [{ name: tr('Archive ZIP'), extensions: ['zip'] }] });
     if (r.canceled || !r.filePath) return null;
     await fs.promises.writeFile(r.filePath, zip);
     return { files: files.length, missing };
@@ -170,7 +170,7 @@ function registerIpc({ attachments, Notification, ipcMain, dialog, shell, app, s
   handle('attach:import-kept', () => { importFresh = []; return true; });
   handle('file:import', async () => {
     importFresh = [];
-    const r = await dialog.showOpenDialog(getWindow(), { properties: ['openFile'], filters: [{ name: tr('Sauvegarde NoteDock'), extensions: ['json', 'zip'] }] });
+    const r = await dialog.showOpenDialog(getWindow(), { properties: ['openFile'], filters: [{ name: tr('Sauvegarde NoteDak'), extensions: ['json', 'zip'] }] });
     if (r.canceled || !r.filePaths[0]) return null;
     const f = r.filePaths[0], { size } = await fs.promises.stat(f);
     if (!/\.zip$/i.test(f)) {
@@ -179,10 +179,10 @@ function registerIpc({ attachments, Notification, ipcMain, dialog, shell, app, s
     }
     if (size > KEEP_ZIP_MAX) throw new Error('Archive trop volumineuse');
     const z = unpackZip(await fs.promises.readFile(f));
-    if (z.data === null) throw new Error('Archive sans data.json : ce n’est pas une sauvegarde NoteDock');
+    if (z.data === null) throw new Error('Archive sans data.json : ce n’est pas une sauvegarde NoteDak');
     return { text: z.data, files: z.files, failed: z.failed };
   });
-  // Archive DÉPOSÉE sur le panneau : la page envoie les octets (jamais un chemin). Sauvegarde NoteDock (data.json +
+  // Archive DÉPOSÉE sur le panneau : la page envoie les octets (jamais un chemin). Sauvegarde NoteDak (data.json +
   // pièces jointes) ou export Google Keep ; la page décide ensuite, avec confirmation pour une sauvegarde.
   handle('file:drop-zip', (_e, bytes) => { // pas de remise à zéro : plusieurs archives d'un même dépôt s'additionnent
     if (!(bytes instanceof Uint8Array) || bytes.length === 0 || bytes.length > DROP_ZIP_MAX) throw new Error('Archive trop volumineuse (200 Mo maximum) : utilisez Paramètres → Importer');

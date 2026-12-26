@@ -2,10 +2,10 @@ import { uid } from './util.js';
 import { t as tr } from '../i18n/index.js'; // « t » désigne souvent une tâche ici
 
 /**
- * Synchronisation bidirectionnelle tâches NoteDock <-> Google Tasks (logique pure, `api` injecté).
+ * Synchronisation bidirectionnelle tâches NoteDak <-> Google Tasks (logique pure, `api` injecté).
  *
- *   projet NoteDock  <->  liste Google          (sans projet <-> liste par défaut de Google)
- *   tâche NoteDock   <->  tâche Google           titre, description, échéance (jour), terminée oui/non
+ *   projet NoteDak  <->  liste Google          (sans projet <-> liste par défaut de Google)
+ *   tâche NoteDak   <->  tâche Google           titre, description, échéance (jour), terminée oui/non
  * Non synchronisés (restent locaux) : priorité, tags, statut « en cours », ordre.
  *
  * Principe : chaque élément lié garde `gid` (id Google), `glist` et `ghash` = empreinte du contenu au dernier
@@ -88,7 +88,7 @@ export async function mergeGoogleTasks(state, api, { now = Date.now() } = {}) {
     }
   }
 
-  /* ---- 3. Google -> NoteDock, liste par liste ---- */
+  /* ---- 3. Google -> NoteDak, liste par liste ---- */
   const byGid = new Map(W.tasks.filter(t => t.gid).map(t => [t.gid, t]));
   const removedLocal = new Set(), carry = new Set();
   const maxOrder = () => W.tasks.reduce((m, t) => Math.max(m, Number.isFinite(t.order) ? t.order : 0), -1);
@@ -156,7 +156,7 @@ export async function mergeGoogleTasks(state, api, { now = Date.now() } = {}) {
   }
   W.tasks = W.tasks.filter(t => !removedLocal.has(t.id));
 
-  /* ---- 4. NoteDock -> Google : nouvelles tâches ---- */
+  /* ---- 4. NoteDak -> Google : nouvelles tâches ---- */
   for (const t of W.tasks) {
     if (t.gid) continue;
     const want = desiredList(t);

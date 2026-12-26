@@ -59,7 +59,7 @@ test('saisie : AZERTY (chiffres, lettres), AltGr, flèches, Entrée ; erreurs cl
 test('conflits : réservé, global, même zone (le panneau recouvre cartes et fiches), raccourci désactivé libre', () => {
   const s = { ...DEFAULT_SETTINGS, keymap: {} };
   assert.match(shortcutConflict('palette', 'Ctrl+C', s), /réservé/);
-  assert.match(shortcutConflict('palette', 'Ctrl+Alt+N', s), /global « Afficher \/ masquer NoteDock »/);
+  assert.match(shortcutConflict('palette', 'Ctrl+Alt+N', s), /global « Afficher \/ masquer NoteDak »/);
   assert.match(shortcutConflict('palette', 'Ctrl+F', s), /« Rechercher/);
   assert.match(shortcutConflict('archive', 'Ctrl+F', s), /« Rechercher/); // carte vs panneau
   assert.match(shortcutConflict('archive', 'X', s), /Sélectionner/); // carte vs carte

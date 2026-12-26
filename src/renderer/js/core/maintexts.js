@@ -11,7 +11,7 @@ export const MAIN_TEXTS = [
   tk('Fichier invalide'), tk('Opération inconnue'), tk('Contenu invalide'),
   tk('Archive trop volumineuse (1 Go maximum) : extrayez-la et importez les fichiers .json du dossier Keep'), tk('Trop de données'),
   tk('Liste de pièces jointes invalide'), tk('Fichier trop volumineux'), tk('Archive trop volumineuse'),
-  tk('Archive sans data.json : ce n’est pas une sauvegarde NoteDock'),
+  tk('Archive sans data.json : ce n’est pas une sauvegarde NoteDak'),
   tk('Archive trop volumineuse (200 Mo maximum) : utilisez Paramètres → Importer'), tk('Raccourcis indisponibles'), tk('Raccourci invalide'),
   // archives ZIP
   tk('Archive ZIP invalide'), tk('Archive ZIP64 non prise en charge (importez les fichiers .json)'), tk('Archive ZIP corrompue'),
@@ -25,7 +25,7 @@ export const MAIN_TEXTS = [
   // Google
   tk('ID client ou secret client invalide'), tk('Renseignez d’abord l’ID client et le secret'), tk('Connexion expirée (5 min) : réessayez'),
   tk('Autorisation refusée'), tk('Non connecté à Google'), tk('Google injoignable (réseau) : nouvel essai plus tard'),
-  tk('Google n’a pas fourni de jeton durable : retirez NoteDock de votre compte Google (myaccount.google.com/permissions) puis réessayez'),
+  tk('Google n’a pas fourni de jeton durable : retirez NoteDak de votre compte Google (myaccount.google.com/permissions) puis réessayez'),
   tk('Accès Google révoqué : reconnectez-vous'), tk('Date invalide'), tk('Heure invalide'), tk('Événement invalide'), tk('Nom invalide'), tk('Corps invalide'),
   // mises à jour
   tk('Désactivé par la configuration'), tk('Indisponible en mode développement'), tk('Indisponible pour la version portable'),

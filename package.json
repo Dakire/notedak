@@ -1,7 +1,7 @@
 {
-  "name": "notedock",
-  "productName": "NoteDock",
-  "version": "0.3.1",
+  "name": "notedak",
+  "productName": "NoteDak",
+  "version": "0.3.2",
   "description": "Notes, tâches et projets dans un panneau dockable sur le bord de l'écran",
   "private": true,
   "license": "GPL-3.0-only",
@@ -37,8 +37,8 @@
   },
   "build": {
     "appId": "dev.notedock.app",
-    "productName": "NoteDock",
-    "copyright": "NoteDock",
+    "productName": "NoteDak",
+    "copyright": "NoteDak",
     "directories": {
       "output": "dist"
     },
@@ -57,7 +57,7 @@
       {
         "provider": "github",
         "owner": "Dakire",
-        "repo": "notedock",
+        "repo": "notedak",
         "releaseType": "release"
       }
     ],
@@ -82,11 +82,11 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "NoteDock-Setup-${version}.${ext}",
+      "artifactName": "NoteDak-Setup-${version}.${ext}",
       "deleteAppDataOnUninstall": false
     },
     "portable": {
-      "artifactName": "NoteDock-${version}-portable.${ext}"
+      "artifactName": "NoteDak-${version}-portable.${ext}"
     },
     "linux": {
       "target": [
@@ -94,7 +94,7 @@
       ],
       "category": "Office",
       "icon": "assets/icon.png",
-      "artifactName": "NoteDock-${version}-linux.${ext}"
+      "artifactName": "NoteDak-${version}-linux.${ext}"
     },
     "mac": {
       "target": [
@@ -103,7 +103,7 @@
       ],
       "category": "public.app-category.productivity",
       "icon": "assets/icon.png",
-      "artifactName": "NoteDock-${version}-mac-${arch}.${ext}"
+      "artifactName": "NoteDak-${version}-mac-${arch}.${ext}"
     },
     "afterPack": "scripts/after-pack.js"
   },

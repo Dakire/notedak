@@ -115,7 +115,7 @@ test('dock: bord le plus proche et fenêtre flottante toujours visible', () => {
 
 test('sécurité: URLs externes', () => {
   assert.ok(isSafeExternalUrl('https://example.com/a?b=1'));
-  assert.ok(isSafeExternalUrl('mailto:moi@example.com?subject=NoteDock'));
+  assert.ok(isSafeExternalUrl('mailto:moi@example.com?subject=NoteDak'));
   for (const u of ['mailto:', 'mailto://evil.com/x', 'mailto:a b@c.d', 'mailto:%5C%5Chost%5Cshare@x']) assert.ok(!isSafeExternalUrl(u), u);
   for (const u of ['file:///etc/passwd', 'javascript:alert(1)', 'smb://x/y', 'https://u:p@evil.com', 'http://' + 'a'.repeat(3000), '', null, 5]) assert.ok(!isSafeExternalUrl(u), String(u));
 });

@@ -9,8 +9,8 @@ const FIELDS = 'id,name,modifiedTime,md5Checksum,appProperties,mimeType,trashed'
 const ID = /^[\w-]{1,200}$/;
 const MAX_CONTENT = 2 * 1024 * 1024;
 
-/** Dossier « NoteDock » à la racine de Mon Drive + un fichier Markdown par note (portée drive.file : seuls nos fichiers sont visibles). */
-function createDriveApi({ fetch = globalThis.fetch, getToken, base = API, upload = UPLOAD, wait, retries, folderName = 'NoteDock' }) {
+/** Dossier « NoteDak » à la racine de Mon Drive + un fichier Markdown par note (portée drive.file : seuls nos fichiers sont visibles). */
+function createDriveApi({ fetch = globalThis.fetch, getToken, base = API, upload = UPLOAD, wait, retries, folderName = 'NoteDak', oldName = 'NoteDock' }) {
   const call = createHttp({ fetch, getToken, base, wait, retries, label: 'Google Drive' });
   const id = v => { if (typeof v !== 'string' || !ID.test(v)) throw new Error('Identifiant invalide'); return v; };
   const name = v => { const s = Array.from(String(v ?? ''), c => (c.charCodeAt(0) < 32 ? ' ' : c)).join('').slice(0, 200).trim(); if (!s) throw new Error('Nom invalide'); return s; };
@@ -25,9 +25,9 @@ function createDriveApi({ fetch = globalThis.fetch, getToken, base = API, upload
   }
 
   const api = {
-    /** Trouve (ou crée) le dossier. `created` = vrai s'il vient d'être créé : le moteur ne supprime alors rien localement. */
+    /** Trouve (ou crée) le dossier ; celui créé sous l'ancien nom de l'application reste utilisé (le plus ancien l'emporte). `created` = vrai s'il vient d'être créé : le moteur ne supprime alors rien localement. */
     async folder() {
-      const q = `name = '${folderName}' and mimeType = '${FOLDER}' and 'root' in parents and trashed = false`;
+      const q = `(name = '${folderName}' or name = '${oldName}') and mimeType = '${FOLDER}' and 'root' in parents and trashed = false`;
       const j = await call('GET', '/files', { query: { q, fields: 'files(id,createdTime)', orderBy: 'createdTime', pageSize: '10' } });
       if (j && j.files && j.files[0]) return { id: j.files[0].id, created: false };
       const f = await call('POST', '/files', { query: { fields: 'id' }, body: { name: folderName, mimeType: FOLDER, parents: ['root'] } });

@@ -177,7 +177,7 @@ test('instance unique : un second lancement se termine sans second processus fen
 
 test('journal : le fichier de log est créé', async () => {
   const dir = tmpDir(); const { app } = await launch(dir);
-  try { assert.ok(fs.readFileSync(path.join(dir, 'logs', 'main.log'), 'utf8').includes(`NoteDock ${require('../../package.json').version} démarré`)); } finally { await closeApp(app); }
+  try { assert.ok(fs.readFileSync(path.join(dir, 'logs', 'main.log'), 'utf8').includes(`NoteDak ${require('../../package.json').version} démarré`)); } finally { await closeApp(app); }
 });
 
 const dnd = (page, from, to, after) => page.evaluate(([f, t, aft]) => {

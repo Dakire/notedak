@@ -32,7 +32,7 @@ function apply(n) {
   root.dataset.fs = n.fontSize;
   box.className = `c-${COLORS.includes(n.color) ? n.color : 'yellow'}`;
   if (n.lang && setLang(n.lang)) translate();
-  document.title = `${n.title.trim() || t('Post-it')} — NoteDock`;
+  document.title = `${n.title.trim() || t('Post-it')} — NoteDak`;
   if (dirty) return;
   if (document.activeElement !== title && title.value !== n.title) title.value = n.title;
   if (document.activeElement !== body && body.value !== n.body) body.value = n.body;

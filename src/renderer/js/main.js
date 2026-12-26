@@ -170,7 +170,7 @@ async function restoreBackup(name) {
   await store.flush(); // la copie de sécurité doit contenir les toutes dernières modifications
   let r;
   try { r = loadState(await api.backups.restore(name)); } catch (e) { return toast.show(tr('Restauration impossible : {erreur}', { erreur: cleanErr(e) })); }
-  if (r.newer) return toast.show(tr('Sauvegarde créée par une version plus récente de NoteDock'));
+  if (r.newer) return toast.show(tr('Sauvegarde créée par une version plus récente de NoteDak'));
   const e = store.replaceContent(r.state, tr('Restauration'));
   closeSheet();
   toast.show(tr('Restauré : {contenu}', { contenu: `${tn(r.state.notes.length, '{n} note', '{n} notes')}, ${tn(r.state.tasks.length, '{n} tâche', '{n} tâches')}` }), { undo: e });
@@ -406,7 +406,7 @@ const GOOGLE_ACTIONS = {
   'g-cancel'() { gStatus.editing = false; pushGoogleCtx(); refreshSettings(); },
   async 'g-connect'() {
     const wasConnected = gStatus.connected;
-    gstate.state = 'idle'; toast.show(tr('Autorisez NoteDock dans la page Google ouverte…'));
+    gstate.state = 'idle'; toast.show(tr('Autorisez NoteDak dans la page Google ouverte…'));
     try { gStatus = { ...(await api.google.connect()), editing: false }; } catch (e) { gstate.state = 'error'; gstate.message = cleanErr(e); pushGoogleCtx(); refreshSettings(); return toast.show(cleanErr(e)); }
     gstate.state = 'idle'; pushGoogleCtx();
     if (!wasConnected) setSetting('googleTasks', true);
@@ -439,11 +439,11 @@ const SETTINGS_ACTIONS = {
   async 'export-json'() {
     await store.flush();
     const st = store.get();
-    if (!ui.exportFiles) { if (await api.exportFile(`notedock-${stamp()}.json`, JSON.stringify(st, null, 2))) toast.show(tr('Export enregistré')); return; }
-    const r = await api.exportZip(`notedock-${stamp()}.zip`, JSON.stringify(st, null, 2), referencedIds(st));
+    if (!ui.exportFiles) { if (await api.exportFile(`notedak-${stamp()}.json`, JSON.stringify(st, null, 2))) toast.show(tr('Export enregistré')); return; }
+    const r = await api.exportZip(`notedak-${stamp()}.zip`, JSON.stringify(st, null, 2), referencedIds(st));
     if (r) toast.show(`${tn(r.files, 'Export enregistré : données et {n} pièce jointe', 'Export enregistré : données et {n} pièces jointes')}${r.missing ? ` (${tn(r.missing, '{n} introuvable sur le disque', '{n} introuvables sur le disque')})` : ''}`);
   },
-  async 'export-md'() { if (await api.exportFile(`notedock-${stamp()}.md`, toMarkdown(store.get()))) toast.show(tr('Export enregistré')); },
+  async 'export-md'() { if (await api.exportFile(`notedak-${stamp()}.md`, toMarkdown(store.get()))) toast.show(tr('Export enregistré')); },
   async 'import-keep'() {
     if (!api.importKeep) return toast.show(tr('Import Keep indisponible dans le navigateur'));
     let texts;
@@ -461,7 +461,7 @@ const SETTINGS_ACTIONS = {
     const extra = f.files || f.failed ? ` · ${tn(f.files, '{n} pièce jointe restaurée', '{n} pièces jointes restaurées')}${f.failed ? `, ${tn(f.failed, '{n} refusée', '{n} refusées')}` : ''}` : '';
     try {
       const r = loadState(f.text);
-      if (r.newer) { attachImportDone(false, store.get()); return toast.show(tr('Fichier créé par une version plus récente de NoteDock')); }
+      if (r.newer) { attachImportDone(false, store.get()); return toast.show(tr('Fichier créé par une version plus récente de NoteDak')); }
       if (!window.confirm(tr('Remplacer vos données actuelles par {contenu} ?\n(Vous pourrez annuler juste après.)', { contenu: [tn(r.state.notes.length, '{n} note', '{n} notes'), tn(r.state.tasks.length, '{n} tâche', '{n} tâches'), tn(r.state.projects.length, '{n} projet', '{n} projets')].join(', ') }))) return attachImportDone(false, store.get());
       attachImportDone(true);
       const e = store.replaceContent(r.state, tr('Import de sauvegarde'));
@@ -870,8 +870,8 @@ async function boot() {
   translateStatic();
   await refreshGoogle();
   if (appInfo) setContext({ info: appInfo });
-  if (info.newer) setBanner('readonly', { kind: 'error', text: tr('Ces données viennent d’une version plus récente de NoteDock (format v{n}). Mode lecture seule : mettez l’application à jour.', { n: info.newer }) });
-  else if (info.unreadable && info.error) setBanner('readonly', { kind: 'error', text: tr('Fichier de données inaccessible (un antivirus ou un logiciel de synchronisation le bloque peut-être). Lecture seule pour ne rien écraser : quittez NoteDock depuis l’icône de notification, puis relancez-le.') });
+  if (info.newer) setBanner('readonly', { kind: 'error', text: tr('Ces données viennent d’une version plus récente de NoteDak (format v{n}). Mode lecture seule : mettez l’application à jour.', { n: info.newer }) });
+  else if (info.unreadable && info.error) setBanner('readonly', { kind: 'error', text: tr('Fichier de données inaccessible (un antivirus ou un logiciel de synchronisation le bloque peut-être). Lecture seule pour ne rien écraser : quittez NoteDak depuis l’icône de notification, puis relancez-le.') });
   else if (info.unreadable) setBanner('readonly', { kind: 'error', text: tr('Données illisibles : mode lecture seule pour ne rien écraser. Voir le dossier de données.') });
   else if (info.recovered) setBanner('info', { kind: 'warn', text: tr('Le fichier de données était corrompu : la dernière sauvegarde a été restaurée (l’ancien fichier est conservé).'), dismiss: true });
 
@@ -884,7 +884,7 @@ async function boot() {
   store.onRender(() => { if (focusAfter) { $(focusAfter)?.focus(); focusAfter = null; } }); // après la touche E
   render(store.get());
   initStickies(api, {
-    // « Ouvrir dans NoteDock » depuis un post-it
+    // « Ouvrir dans NoteDak » depuis un post-it
     onFocus: id => { if (ui.sheet) closeSheet(); openSheet({ type: 'note', id }); },
     // Note modifiée dans son post-it pendant que sa fiche est ouverte : on met à jour les champs non actifs.
     onEdit: (id, n) => {

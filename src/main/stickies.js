@@ -59,7 +59,7 @@ function createStickies({ BrowserWindow, screen, logger, paths, onEvent, devTool
     const b = place(bounds, at);
     const win = new BrowserWindow({
       ...b, minWidth: SIZE.minWidth, minHeight: SIZE.minHeight, frame: false, show: false, skipTaskbar: true,
-      maximizable: false, minimizable: false, fullscreenable: false, backgroundColor: cleanBg(bg) || '#4d4420', title: 'Post-it — NoteDock', icon: paths.icon,
+      maximizable: false, minimizable: false, fullscreenable: false, backgroundColor: cleanBg(bg) || '#4d4420', title: 'Post-it — NoteDak', icon: paths.icon,
       webPreferences: {
         preload: paths.preload, contextIsolation: true, nodeIntegration: false, sandbox: true,
         webSecurity: true, allowRunningInsecureContent: false, spellcheck: true, devTools: !!devTools

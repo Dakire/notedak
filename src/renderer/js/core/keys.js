@@ -8,7 +8,7 @@ import { t, tk } from '../i18n/index.js';
  * 'sheet' (fiche ouverte).
  */
 export const SHORTCUTS = [
-  { id: 'toggle', keys: ['Ctrl+Alt+N'], label: tk('Afficher / masquer NoteDock'), where: 'global' },
+  { id: 'toggle', keys: ['Ctrl+Alt+N'], label: tk('Afficher / masquer NoteDak'), where: 'global' },
   { id: 'capture', keys: ['Ctrl+Alt+Q'], label: tk('Capture rapide'), where: 'global' },
   { id: 'new', keys: ['Ctrl+N'], label: tk('Nouvelle note / tâche'), where: 'app' },
   { id: 'search', keys: ['Ctrl+F'], label: tk('Rechercher (dans les paramètres : un réglage)'), where: 'app' },
@@ -174,7 +174,7 @@ export function setKeymap(keymap, id, combo) {
 // Même règle que src/main/hotkeys.js (vérifié par un test commun).
 const HOTKEY_RE = /^(Ctrl\+)?(Alt\+)?(Shift\+)?([A-Z0-9]|F[1-9]|F1[0-2]|Space)$/;
 export const HOTKEY_DEFAULTS = Object.freeze({ hotkeyShow: 'Ctrl+Alt+N', hotkeyQuick: 'Ctrl+Alt+Q' });
-export const HOTKEY_LABELS = { hotkeyShow: tk('Afficher / masquer NoteDock'), hotkeyQuick: tk('Capture rapide') };
+export const HOTKEY_LABELS = { hotkeyShow: tk('Afficher / masquer NoteDak'), hotkeyQuick: tk('Capture rapide') };
 
 /** Au moins Ctrl ou Alt ; pour une lettre, un chiffre ou Espace, au moins deux modificateurs. */
 export function validHotkey(h) {
@@ -209,12 +209,12 @@ export function hotkeyFromEvent(e) {
 export const hotkeyLabel = h => (h ? h.replace('Shift', 'Maj').replace('Space', 'Espace') : t('Désactivé'));
 
 /**
- * Conflit avec l'autre raccourci global ou avec un raccourci du panneau (qui ne marcherait plus dans NoteDock).
+ * Conflit avec l'autre raccourci global ou avec un raccourci du panneau (qui ne marcherait plus dans NoteDak).
  * `settings` : réglages actuels ; `key` : 'hotkeyShow' | 'hotkeyQuick'. Renvoie un message, ou '' sans conflit.
  */
 export function hotkeyConflict(h, key, settings) {
   if (!h) return '';
   for (const other of Object.keys(HOTKEY_DEFAULTS)) if (other !== key && settings[other] === h) return t('Déjà utilisé par « {nom} »', { nom: t(HOTKEY_LABELS[other]) });
   const same = SHORTCUTS.find(s => s.where !== 'global' && keysFor(s, settings.keymap).some(k => k === hotkeyLabel(h)));
-  return same ? t('Déjà utilisé dans NoteDock : « {nom} »', { nom: t(same.label) }) : '';
+  return same ? t('Déjà utilisé dans NoteDak : « {nom} »', { nom: t(same.label) }) : '';
 }

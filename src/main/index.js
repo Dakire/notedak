@@ -18,19 +18,23 @@ const { createCalendarApi, CAL_OPS } = require('./google/calendar-api');
 const { createUpdater } = require('./updater');
 const { registerIpc } = require('./ipc');
 const { createHotkeys } = require('./hotkeys');
+const { migrateLoginItem } = require('./login');
 const { hardenApp } = require('./security');
 
 // --- Configuration d'environnement (tests / CI) : à faire AVANT le verrou d'instance ---
 if (process.env.NOTEDOCK_DATA_DIR) app.setPath('userData', process.env.NOTEDOCK_DATA_DIR);
 // Réservé au développement et aux tests : sans effet dans l'application installée.
 if (process.env.NOTEDOCK_NO_SANDBOX && !app.isPackaged) app.commandLine.appendSwitch('no-sandbox');
+// Ancien nom de l'application, gardé jusqu'à « ready » : il donne le dossier de données (%APPDATA%\NoteDock…) et, sous
+// macOS / Linux, l'entrée du trousseau qui chiffre les secrets Google. Le changer ferait perdre l'accès aux données existantes.
 app.setName('NoteDock');
 // Identifiant Windows (barre des tâches, notifications) : celui de l'app installée (= appId). En développement et en
 // test, un autre : Electron crée sinon un raccourci « Electron.lnk » portant l'identifiant de l'app installée, et
-// Windows affiche alors par moments l'icône d'Electron pour NoteDock.
+// Windows affiche alors par moments l'icône d'Electron pour NoteDak.
 if (process.platform === 'win32') app.setAppUserModelId(app.isPackaged ? 'dev.notedock.app' : 'dev.notedock.app.dev');
 
 const userData = app.getPath('userData');
+app.setPath('userData', userData); // figé : le nom affiché change ensuite, pas le dossier
 const logger = createLogger(path.join(userData, 'logs'), { echo: !!process.env.NOTEDOCK_LOG_STDERR });
 process.on('uncaughtException', e => logger.error('uncaughtException', e));
 process.on('unhandledRejection', e => logger.error('unhandledRejection', e));
@@ -129,6 +133,8 @@ function boot() {
   app.on('will-quit', () => { globalShortcut.unregisterAll(); stickies.dispose(); wm.dispose(); updater.stop(); });
 
   app.whenReady().then(() => {
+    app.setName('NoteDak');
+    migrateLoginItem({ app, logger });
     Menu.setApplicationMenu(null);
     const win = wm.create();
     // Mise en veille, extinction, fermeture de session : on écrit les dernières modifications sans attendre
@@ -141,6 +147,6 @@ function boot() {
     // « Écran suivant » n'apparaît dans le menu qu'avec plusieurs écrans
     for (const ev of ['display-added', 'display-removed']) screen.on(ev, () => { if (trayCtl) trayCtl.refresh(); });
     hotkeys.apply(hotkeys.fromSettings(saved)); // réglages lus au démarrage ; la page les change par 'shortcuts:set'
-    logger.info(`NoteDock ${app.getVersion()} démarré (electron ${process.versions.electron}, ${process.platform})`);
+    logger.info(`NoteDak ${app.getVersion()} démarré (electron ${process.versions.electron}, ${process.platform})`);
   });
 }

@@ -7,7 +7,7 @@ import { ui, PRIO_LABELS } from './ui.js';
 import { t, tn } from '../i18n/index.js';
 
 /**
- * Saisie rapide visible : pendant la frappe, ce que NoteDock a compris (type, échéance, priorité, tags, éléments
+ * Saisie rapide visible : pendant la frappe, ce que NoteDak a compris (type, échéance, priorité, tags, éléments
  * d'une liste) s'affiche en puces au-dessus du champ, tel que l'élément sera créé. Rien de compris : rien d'affiché.
  */
 export function quickHint() {

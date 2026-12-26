@@ -33,7 +33,7 @@ export const COMMANDS = [
   { id: 'sync', label: tk('Synchroniser Google maintenant'), words: tk('tasks drive agenda') },
   { id: 'export', label: tk('Exporter les données'), words: tk('sauvegarde json zip') },
   { id: 'import-files', label: tk('Importer des fichiers…'), words: tk('md txt keep zip json') },
-  { id: 'hide', label: tk('Masquer NoteDock'), words: tk('cacher réduire') },
+  { id: 'hide', label: tk('Masquer NoteDak'), words: tk('cacher réduire') },
   { id: 'settings', label: tk('Paramètres'), words: tk('réglages préférences options'), keys: keysOf('settings') },
   ...CATS.map(([id, l]) => ({ id: `settings:${id}`, label: l, settingsCat: true, words: tk('réglages') }))
 ];

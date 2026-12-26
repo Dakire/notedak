@@ -15,7 +15,7 @@ import { t as tr, tn } from '../i18n/index.js';
  * Fichiers déposés sur le panneau (ou choisis par « Importer des fichiers… », équivalent clavier) :
  *  - .md / .markdown / .txt -> une note par fichier ;
  *  - .json Google Keep, ou .zip Takeout -> import Keep (doublons évités) ;
- *  - .json ou .zip de sauvegarde NoteDock -> import avec confirmation et résumé (remplace le contenu, annulable).
+ *  - .json ou .zip de sauvegarde NoteDak -> import avec confirmation et résumé (remplace le contenu, annulable).
  * Le contenu est lu dans la page (aucun chemin) ; une archive .zip est ouverte par le processus principal à partir
  * de ses octets (canal file:drop-zip). Pas de calque si une fiche est ouverte : la fiche d'une note gère elle-même
  * le dépôt de pièces jointes.
@@ -28,7 +28,7 @@ function overlay() {
   if (!o) {
     o = document.createElement('div');
     o.id = 'filedrop'; o.hidden = true; o.setAttribute('aria-hidden', 'true');
-    o.innerHTML = `<div class="fd-box"><b>${tr('Déposez pour importer')}</b><span>${tr('.md, .txt : une note par fichier')}</span><span>${tr('.json, .zip : Google Keep ou sauvegarde NoteDock')}</span></div>`;
+    o.innerHTML = `<div class="fd-box"><b>${tr('Déposez pour importer')}</b><span>${tr('.md, .txt : une note par fichier')}</span><span>${tr('.json, .zip : Google Keep ou sauvegarde NoteDak')}</span></div>`;
     document.body.append(o);
   }
   return o;
@@ -57,7 +57,7 @@ export function pickFiles(api) {
   input.click();
 }
 
-/** Lit, classe et importe. Une sauvegarde NoteDock est traitée seule (elle remplace tout le contenu). */
+/** Lit, classe et importe. Une sauvegarde NoteDak est traitée seule (elle remplace tout le contenu). */
 export async function importFiles(api, files) {
   if (store.isReadOnly()) return toast.show(tr('Lecture seule : import impossible'));
   if (files.length > DROP_MAX_FILES) return toast.show(tr('Trop de fichiers ({n} au maximum à la fois)', { n: DROP_MAX_FILES }));
@@ -96,7 +96,7 @@ export async function importFiles(api, files) {
 function importBackup(b, others) {
   let r;
   try { r = loadState(b.text); } catch { importDone(false, store.get()); return toast.show(tr('« {nom} » : sauvegarde illisible', { nom: b.name })); }
-  if (r.newer) { importDone(false, store.get()); return toast.show(tr('Sauvegarde créée par une version plus récente de NoteDock')); }
+  if (r.newer) { importDone(false, store.get()); return toast.show(tr('Sauvegarde créée par une version plus récente de NoteDak')); }
   const s = r.state;
   const extra = b.files ? `\n${tn(b.files, '{n} pièce jointe incluse.', '{n} pièces jointes incluses.')}` : '';
   const ignored = others > 0 ? `\n${tn(others, '({n} autre fichier ignoré : une sauvegarde s’importe seule.)', '({n} autres fichiers ignorés : une sauvegarde s’importe seule.)')}` : '';

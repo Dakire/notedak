@@ -23,7 +23,7 @@ const toAccelerator = h => h.replace(/^Ctrl\+/, 'CommandOrControl+');
 
 /**
  * `apply({ show, quick })` -> { show: état, quick: état } ; état : 'ok' | 'off' (désactivé) | 'taken' (refusé par le
- * système : déjà pris par une autre application) | 'same' (identique à l'autre raccourci de NoteDock).
+ * système : déjà pris par une autre application) | 'same' (identique à l'autre raccourci de NoteDak).
  * Les anciens raccourcis sont toujours libérés d'abord.
  */
 function createHotkeys({ globalShortcut, logger, actions, onChange = () => {} }) {

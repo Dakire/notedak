@@ -9,7 +9,7 @@ const { t } = require('./i18n');
 function createTray({ Tray, Menu, nativeImage, iconPath, wm, screen = null, onQuit, onQuick = () => {}, getHotkeys = () => ({}) }) {
   const img = nativeImage.createFromPath(iconPath).resize({ width: 18, height: 18 });
   const tray = new Tray(img);
-  tray.setToolTip('NoteDock');
+  tray.setToolTip('NoteDak');
   tray.on('click', () => wm.toggle());
 
   function refresh() {
@@ -30,7 +30,7 @@ function createTray({ Tray, Menu, nativeImage, iconPath, wm, screen = null, onQu
       // plusieurs écrans seulement (le menu est reconstruit à chaque refresh et à chaque branchement d'écran)
       ...(screen && screen.getAllDisplays().length > 1 ? [{ label: t('Écran suivant'), click: () => wm.nextDisplay() }] : []),
       { type: 'separator' },
-      { label: t('Quitter NoteDock'), click: onQuit }
+      { label: t('Quitter NoteDak'), click: onQuit }
     ]));
   }
   refresh();

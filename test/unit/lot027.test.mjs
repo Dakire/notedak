@@ -41,7 +41,7 @@ test('résumé d’un dépôt', () => {
   assert.equal(dropSummary({}), 'Rien à importer');
 });
 
-test('ipc file:drop-zip : octets seulement, taille bornée ; sauvegarde NoteDock (pièces jointes ajoutées) ou export Keep', async () => {
+test('ipc file:drop-zip : octets seulement, taille bornée ; sauvegarde NoteDak (pièces jointes ajoutées) ou export Keep', async () => {
   const rendererDir = path.join(tmp(), 'renderer');
   const handlers = {};
   const mainWin = { webContents: { id: 1 }, isDestroyed: () => false };

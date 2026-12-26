@@ -49,7 +49,7 @@ export function updateLine(u = ctx.update) {
     case 'checking': return tr('Recherche en cours…');
     case 'downloading': return tr('Téléchargement de la version {version}… {pct} %', { version: esc(u.version), pct: u.percent ?? 0 });
     case 'ready': return tr('Version {version} prête à être installée', { version: esc(u.version) });
-    case 'none': return tr('NoteDock est à jour ✓');
+    case 'none': return tr('NoteDak est à jour ✓');
     case 'error': return `⚠ ${esc(tr(u.message || 'Échec de la vérification'))}`;
     case 'disabled': return esc(u.message ? tr(u.message) : tr('Indisponible'));
     default: return tr('Aucune vérification effectuée');
@@ -74,8 +74,8 @@ const pill = (cls, text) => `<span class="pill ${cls}">${text}</span>`;
 function googleServices(s, g) {
   const svc = [
     ['googleTasks', 'Google Tasks', true, tr('Projets ↔ listes ; titre, description, échéance, terminée. Toutes les 5 min et à l’ouverture.')],
-    ['googleCalendar', tr('Google Agenda'), g.calendar, tr('Chaque tâche ouverte avec une échéance devient un événement « journée entière », ou de 30 min à l’heure de son rappel s’il tombe ce jour-là (NoteDock → Agenda). Retiré à la fin de la tâche.')],
-    ['googleDrive', 'Google Drive', g.drive, tr('Un fichier .md par note dans Mon Drive › NoteDock.')],
+    ['googleCalendar', tr('Google Agenda'), g.calendar, tr('Chaque tâche ouverte avec une échéance devient un événement « journée entière », ou de 30 min à l’heure de son rappel s’il tombe ce jour-là (NoteDak → Agenda). Retiré à la fin de la tâche.')],
+    ['googleDrive', 'Google Drive', g.drive, tr('Un fichier .md par note dans Mon Drive › NoteDak (ou NoteDock si ce dossier existait déjà).')],
     [null, 'Google Contacts', g.contacts, tr('Lecture seule : chercher un contact depuis une tâche.')]
   ];
   return `<ul class="gsvc">${svc.map(([key, name, granted, desc]) => {
@@ -89,7 +89,7 @@ function googleServices(s, g) {
 function googleHtml(s) {
   const g = ctx.google, busy = ctx.gsync.state === 'syncing';
   const hasClient = g.configured && !g.editing, connected = hasClient && g.connected;
-  const form = `<p class="note-line">${tr('Créez vos identifiants OAuth (gratuit, 5 min) en suivant le {lien}, puis collez-les ici. Ils restent sur cet ordinateur.', { lien: `<a href="#" data-url="https://github.com/Dakire/notedock/blob/main/docs/google-setup.md">${tr('guide pas à pas')}</a>` })}</p>
+  const form = `<p class="note-line">${tr('Créez vos identifiants OAuth (gratuit, 5 min) en suivant le {lien}, puis collez-les ici. Ils restent sur cet ordinateur.', { lien: `<a href="#" data-url="https://github.com/Dakire/notedak/blob/main/docs/google-setup.md">${tr('guide pas à pas')}</a>` })}</p>
     <div class="lbl"><label for="gId">${tr('ID client')}</label></div><input class="s-in" id="gId" autocomplete="off" spellcheck="false" placeholder="xxxx.apps.googleusercontent.com">
     <div class="lbl"><label for="gSecret">${tr('Secret client')}</label></div><input class="s-in" id="gSecret" type="password" autocomplete="off" spellcheck="false" placeholder="GOCSPX-…">
     <div class="row"><button class="btn primary" data-sa2="g-save">${tr('Enregistrer')}</button>${g.editing ? `<button class="btn" data-sa2="g-cancel">${tr('Annuler')}</button>` : ''}</div>`;
@@ -98,7 +98,7 @@ function googleHtml(s) {
     : step(1, 'cur', tr('Identifiants OAuth'), tr('À renseigner'), form);
   const s2 = !hasClient ? step(2, 'todo', tr('Connexion du compte'), tr('Après l’étape 1'))
     : connected ? step(2, 'done', tr('Connexion du compte'), `${g.email ? tr('Connecté : {email}', { email: esc(g.email) }) : tr('Connecté')}${g.persistent ? '' : ` · ${tr('session uniquement (trousseau indisponible)')}`}`)
-      : step(2, 'cur', tr('Connexion du compte'), tr('Non connecté'), `<p class="note-line">${tr('Une page Google s’ouvre dans le navigateur : autorisez NoteDock, puis revenez ici.')}</p><div class="row"><button class="btn primary" data-sa2="g-connect" ${busy ? 'disabled' : ''}>${tr('Se connecter à Google')}</button></div>`);
+      : step(2, 'cur', tr('Connexion du compte'), tr('Non connecté'), `<p class="note-line">${tr('Une page Google s’ouvre dans le navigateur : autorisez NoteDak, puis revenez ici.')}</p><div class="row"><button class="btn primary" data-sa2="g-connect" ${busy ? 'disabled' : ''}>${tr('Se connecter à Google')}</button></div>`);
   const s3 = !connected ? step(3, 'todo', tr('Services synchronisés'), tr('Après l’étape 2'))
     : step(3, 'cur', tr('Services synchronisés'), tr('{n} actif(s)', { n: ['googleTasks', 'googleCalendar', 'googleDrive'].filter(k => s[k]).length }), `${googleServices(s, g)}
       <p class="note-line" id="gLine" role="status">${googleLine(s.googleLast)}</p>
@@ -219,12 +219,12 @@ function sections(st) {
       row(tr('importer sauvegarde zip google keep takeout'), `<div class="srow"><div class="slbl">${tr('Importer')}</div><div class="row wrap"><button class="btn" data-sa2="import">${tr('Importer une sauvegarde…')}</button><button class="btn" data-sa2="import-keep" title="${tr('Export Google Takeout : le .zip ou les .json du dossier Keep')}">${tr('Importer depuis Keep…')}</button><button class="btn" data-sa2="import-files">${tr('Importer des fichiers…')}</button></div><small class="shelp">${tr('Sauvegarde .json ou .zip : remplace le contenu actuel (annulable) · Fichiers .md / .txt : une note chacun (aussi en les déposant sur le panneau)')}</small></div>`)
     ],
     shortcuts: [
-      row(tr('raccourcis globaux partout système'), `<div class="lbl">${tr(WHERE_LABELS.global)}</div><p class="note-line">${tr('Actifs même quand NoteDock est masqué. Cliquez sur un raccourci puis tapez la nouvelle combinaison.')}</p>`),
+      row(tr('raccourcis globaux partout système'), `<div class="lbl">${tr(WHERE_LABELS.global)}</div><p class="note-line">${tr('Actifs même quand NoteDak est masqué. Cliquez sur un raccourci puis tapez la nouvelle combinaison.')}</p>`),
       hotkeyRow(s, 'hotkeyShow'), hotkeyRow(s, 'hotkeyQuick'),
       row(`${tr('raccourcis clavier modifier personnaliser')} ${SHORTCUTS.filter(x => x.where !== 'global').map(x => `${tr(x.label)} ${keysFor(x, s.keymap).map(displayCombo).join(' ')}`).join(' ')}`, `<div class="srow"><p class="note-line">${tr('Cliquez sur un raccourci puis tapez la nouvelle combinaison (dans le panneau : avec Ctrl ou Alt).')}</p>${shortcutsHtml(s.keymap)}</div>`)
     ],
-    about: [row(tr('à propos version journal technique quitter licence'), `<div class="srow"><p class="note-line">NoteDock ${esc(i.version)} · Electron ${esc(i.electron)} · ${esc(i.platform)} · ${tr('licence GNU GPL v3')}</p>
-      <div class="row wrap"><button class="btn" data-sa2="open-logs">${tr('Journal technique')}</button><button class="btn danger" data-sa2="quit">${tr('Quitter NoteDock')}</button></div></div>`)]
+    about: [row(tr('à propos version journal technique quitter licence'), `<div class="srow"><p class="note-line">NoteDak ${esc(i.version)} · Electron ${esc(i.electron)} · ${esc(i.platform)} · ${tr('licence GNU GPL v3')}</p>
+      <div class="row wrap"><button class="btn" data-sa2="open-logs">${tr('Journal technique')}</button><button class="btn danger" data-sa2="quit">${tr('Quitter NoteDak')}</button></div></div>`)]
   };
 }
 
@@ -263,7 +263,7 @@ function catSummary(id, s) {
     case 'google': return ctx.google.connected ? esc(ctx.google.email || tr('Connecté')) : tr('Non connecté');
     case 'data': return `${tr('Corbeille')} : ${val('trashDays')}`;
     case 'shortcuts': return s.hotkeyShow ? esc(displayCombo(hotkeyLabel(s.hotkeyShow))) : tr('Désactivé');
-    default: return `NoteDock ${esc(ctx.info.version)}`;
+    default: return `NoteDak ${esc(ctx.info.version)}`;
   }
 }
 

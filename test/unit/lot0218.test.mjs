@@ -18,7 +18,7 @@ test('lot0218 store : data.json illisible (verrouillé) -> lecture seule, rien n
   assert.equal(saves.length, 0, 'les données d’exemple n’écrasent pas le vrai fichier');
 });
 
-test('lot0218 schéma : identifiants importés avec guillemet ou balise remplacés ; ceux de NoteDock gardés', () => {
+test('lot0218 schéma : identifiants importés avec guillemet ou balise remplacés ; ceux de NoteDak gardés', () => {
   const data = {
     v: SCHEMA_VERSION, settings: {},
     projects: [{ id: 'p"><img src=x>', name: 'Hostile' }, { id: 'a1b2c3d4e5f60718', name: 'Normal' }],

@@ -1,5 +1,5 @@
 'use strict';
-// 0.2.7 — fichiers déposés sur le panneau (Electron réel) : calque, notes .md/.txt, Keep (.json, .zip), sauvegarde NoteDock.
+// 0.2.7 — fichiers déposés sur le panneau (Electron réel) : calque, notes .md/.txt, Keep (.json, .zip), sauvegarde NoteDak.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -45,7 +45,7 @@ test('dépôt de .md / .txt / Keep .json : une note par fichier, résumé, fichi
   } finally { await closeApp(app); }
 });
 
-test('dépôt d’une archive Keep (.zip) puis d’une sauvegarde NoteDock (.zip avec pièce jointe) : confirmation et remplacement', async () => {
+test('dépôt d’une archive Keep (.zip) puis d’une sauvegarde NoteDak (.zip avec pièce jointe) : confirmation et remplacement', async () => {
   const dir = tmpDir();
   seed(dir, [note('n0', 'Ancienne')]);
   const { app, page } = await launch(dir);

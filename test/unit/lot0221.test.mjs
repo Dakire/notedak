@@ -163,9 +163,9 @@ test('processus principal : menu, boîtes de dialogue et page Google traduits ; 
   assert.equal(mainI18n.detect(['ko']), 'en');
   assert.equal(mainI18n.setLang('xx'), false);
   assert.equal(mainI18n.setLang('it'), true);
-  assert.equal(mainI18n.t('Quitter NoteDock'), 'Esci da NoteDock');
+  assert.equal(mainI18n.t('Quitter NoteDak'), 'Esci da NoteDak');
   mainI18n.setLang('fr');
-  assert.equal(mainI18n.t('Quitter NoteDock'), 'Quitter NoteDock');
+  assert.equal(mainI18n.t('Quitter NoteDak'), 'Quitter NoteDak');
 });
 
 test('processus principal : messages d’erreur et d’état traduits à l’affichage, reconnus tels quels', () => {

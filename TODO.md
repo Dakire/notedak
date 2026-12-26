@@ -1,6 +1,6 @@
 # TODO
 
-Dernière mise à jour : 0.3.1. Les cases cochées sont faites ; le reste attend une décision ou une action.
+Dernière mise à jour : 0.3.2. Les cases cochées sont faites ; le reste attend une décision ou une action.
 
 ## Signature du code
 - [ ] **Windows (SignPath Foundation)** : candidature abandonnée pour l'instant (pas assez de réputation). À retenter quand le projet aura des téléchargements, des étoiles et une présence publique.
@@ -68,7 +68,7 @@ Dernière mise à jour : 0.3.1. Les cases cochées sont faites ; le reste attend
   - [ ] **0.2.18** : panneau ancré + « Réserver l'espace » + « Toujours au premier plan » **désactivé**, réduire la largeur à la souris (curseur ↔ juste au-delà du bord intérieur) puis l'agrandir, au bord **gauche** puis **droit**, à **100, 125 et 175 %** ; puis sur deux écrans (le panneau sur l'écran secondaire). Attendu : la largeur suit la souris dans les deux sens, elle est gardée après relâchement et après redémarrage, la fenêtre ne reste pas au premier plan une fois relâchée, les autres fenêtres se recalent. Vérifié en vrai seulement à 175 % sur un écran ; 100/125 % et deux écrans sont simulés.
   - [ ] 0.2.18 : même geste sans « Réserver l'espace », en flottant et sur un post-it (aucune régression attendue) ; un simple clic sur le bord sans glisser ne laisse pas le panneau au premier plan.
   - [ ] 0.2.18 : data.json verrouillé au démarrage (ouvrir le fichier dans un éditeur qui le verrouille, ou dossier en cours de synchronisation) : bandeau « Fichier de données inaccessible », lecture seule, rien d'écrasé ; relancer une fois le verrou levé.
-  - [ ] 0.2.18 : premier lancement sur un profil vierge : note « Bienvenue » compréhensible, tâche « Découvrir NoteDock » ; panneau à 300 px (bouton + visible, puces défilables à la molette) ; contraste élevé Windows (onglet et puce sélectionnés entourés).
+  - [ ] 0.2.18 : premier lancement sur un profil vierge : note « Bienvenue » compréhensible, tâche « Découvrir NoteDak » ; panneau à 300 px (bouton + visible, puces défilables à la molette) ; contraste élevé Windows (onglet et puce sélectionnés entourés).
   - [ ] 0.1.7 : panneau ancré + « Réserver l'espace » : Win+← / Win+→ depuis chaque bord, Win+↑ ; redimensionner et changer de bord à la souris ; vérifier que le panneau ne bouge plus seul.
   - [ ] 0.1.7 : vidéo YouTube en plein écran (F11) et un jeu : le panneau passe derrière, puis revient au-dessus.
   - [x] 0.1.7 : build installé démarre avec le fuse d'intégrité asar (vérifié ; un asar modifié est refusé).
@@ -83,7 +83,7 @@ Dernière mise à jour : 0.3.1. Les cases cochées sont faites ; le reste attend
   - [ ] 0.2.11 : rappel d'une note → vraie notification Windows (mode Ne pas déranger, centre de notifications), report depuis le toast ; données v11 relues par la 0.2.10 (lecture seule attendue).
   - [ ] 0.2.12 : changer le mot de passe d'une vraie note verrouillée synchronisée sur Drive, puis la rouvrir sur un autre PC avec le nouveau.
   - [ ] 0.2.13 : liens `[[Titre]]` avec un lecteur d'écran (bouton annoncé dans la carte) ; lisibilité du soulignement sur chaque couleur de note, en clair et en sombre.
-  - [ ] 0.2.14 : modifier des raccourcis sur un clavier AZERTY réel (chiffres, `AltGr`, `Ctrl+Maj+lettre`) ; une combinaison prise par un autre logiciel (ex. lecteur d'écran) n'est pas détectable par NoteDock.
+  - [ ] 0.2.14 : modifier des raccourcis sur un clavier AZERTY réel (chiffres, `AltGr`, `Ctrl+Maj+lettre`) ; une combinaison prise par un autre logiciel (ex. lecteur d'écran) n'est pas détectable par NoteDak.
   - [ ] 0.2.15 : avec « Réserver l'espace », redimensionner le panneau à la souris (lentement, vite, en s'arrêtant sans relâcher) depuis chaque bord, à 100 et 175 % : plus d'allers-retours, la largeur finale est gardée, l'option reste active.
   - [ ] 0.2.15 : mise en forme sur un clavier AZERTY réel (`Ctrl+Maj+X`, `Ctrl+Maj+H`, et `AltGr` pour `{ } [ ]` toujours tapables dans le texte) ; couleurs et surlignage lisibles sur chaque couleur de note en clair, en sombre et en contraste élevé Windows.
   - [ ] 0.2.16 : vue Agenda et aperçu à 300 px et à 175 % (lignes coupées proprement) ; aperçu au lecteur d'écran NVDA (région annoncée, Entrée pour revenir à l'édition) ; données v13 relues par la 0.2.15 (lecture seule attendue).
@@ -103,9 +103,9 @@ Ce qui ne marche pas, ou pas complètement, en 0.2.19. Ce qui a été corrigé e
 - Note verrouillée : titre et tags restent en clair ; pas de pièce jointe ; mot de passe oublié = contenu perdu (aucune récupération possible, c'est voulu).
 
 **Google**
-- Agenda : synchronisation dans un seul sens (NoteDock → Agenda). Un événement supprimé ou modifié dans Agenda n'est rétabli qu'à la prochaine modification de la tâche.
+- Agenda : synchronisation dans un seul sens (NoteDak → Agenda). Un événement supprimé ou modifié dans Agenda n'est rétabli qu'à la prochaine modification de la tâche.
 - Événement à heure précise seulement si le rappel tombe le jour de l'échéance (durée fixe : 30 min) ; sinon, journée entière.
-- Drive : le droit `drive.file` ne voit que les fichiers créés par NoteDock (voulu : NoteDock n'a pas accès au reste du Drive).
+- Drive : le droit `drive.file` ne voit que les fichiers créés par NoteDak (voulu : NoteDak n'a pas accès au reste du Drive).
 - Création interrompue par une coupure réseau : pas renvoyée tout de suite ; elle est reliée au passage suivant au lieu d'être dupliquée (Tasks : même contenu dans la même liste ; Agenda : propriété privée `nd` ; Drive : `appProperties.nd`).
 
 **Windows**

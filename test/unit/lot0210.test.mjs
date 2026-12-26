@@ -29,7 +29,7 @@ test('zone de notification : nouvelle note, nouvelle tâche, capture rapide ; ra
   const wm = { settings: { dock: 'right' }, toggle: () => calls.push('toggle'), patch: p => calls.push(p) };
   const t = createTray({ Tray, Menu, nativeImage, iconPath: 'x', wm, onQuit: () => calls.push('quit'), onQuick: k => calls.push(['quick', k]), getHotkeys: () => keys });
   let menu = state.menus.at(-1);
-  assert.deepEqual(menu.filter(i => i.label).map(i => i.label), ['Afficher / masquer', 'Nouvelle note', 'Nouvelle tâche', 'Capture rapide', 'Docker à gauche', 'Docker à droite', 'Fenêtre flottante', 'Quitter NoteDock']);
+  assert.deepEqual(menu.filter(i => i.label).map(i => i.label), ['Afficher / masquer', 'Nouvelle note', 'Nouvelle tâche', 'Capture rapide', 'Docker à gauche', 'Docker à droite', 'Fenêtre flottante', 'Quitter NoteDak']);
   item(menu, 'Nouvelle note').click(); item(menu, 'Nouvelle tâche').click(); item(menu, 'Capture rapide').click();
   assert.deepEqual(calls, [['quick', 'note'], ['quick', 'task'], ['quick', null]]);
   assert.equal(item(menu, 'Capture rapide').accelerator, 'CommandOrControl+Alt+Q');

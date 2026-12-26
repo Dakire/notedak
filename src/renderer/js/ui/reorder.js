@@ -271,7 +271,7 @@ export function initReorder() {
     card.classList.add('dragging');
     if (drag.ids) $$('#list .sel').forEach(el => el.classList.add('dragging'));
     e.dataTransfer.effectAllowed = 'move';
-    // Type propre à NoteDock, sans texte : un champ de texte (ici ou dans une autre application) n'y insère rien.
+    // Type propre à NoteDak, sans texte : un champ de texte (ici ou dans une autre application) n'y insère rien.
     e.dataTransfer.setData(DRAG_TYPE, drag.id);
     dragImage(e, card, drag.ids ? drag.ids.length : 1);
     drag.detachable = drag.kind === 'note' && !drag.ids && stickyReady(drag.id);
@@ -333,7 +333,7 @@ export function initReorder() {
     const d = drag;
     endDrag();
     // Note lâchée hors du panneau : post-it, même au-dessus d'un champ de texte ou d'une application qui aurait
-    // accepté le dépôt (le résultat du dépôt n'est donc pas consulté). Un dépôt dans NoteDock est déjà traité par
+    // accepté le dépôt (le résultat du dépôt n'est donc pas consulté). Un dépôt dans NoteDak est déjà traité par
     // `drop` (drag remis à null) ; le main n'ouvre le post-it que si le curseur est hors du panneau.
     if (d && !d.ids && d.kind === 'note') detach(d.id, 'drop');
   });

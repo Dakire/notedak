@@ -4,7 +4,7 @@ import { COLORS } from './schema.js';
 import { t as tr } from '../i18n/index.js'; // « t » désigne souvent une tâche ici
 
 /**
- * Synchronisation bidirectionnelle notes NoteDock <-> fichiers Markdown dans « Mon Drive / NoteDock » (logique pure, `api` injecté).
+ * Synchronisation bidirectionnelle notes NoteDak <-> fichiers Markdown dans « Mon Drive / NoteDak » (logique pure, `api` injecté).
  *
  *   une note = un fichier `<titre>.md` ; le corps est le texte de la note, précédé d'un en-tête YAML minimal
  *   (nd, color, pinned, archived, tags, contact) pour que rien ne se perde et que le fichier reste lisible partout.

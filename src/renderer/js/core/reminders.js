@@ -19,5 +19,5 @@ export function reminderText(summary) {
   const n = summary.titles.length;
   const parts = [summary.today && t('{n} pour aujourd’hui', { n: summary.today }), summary.late && t('{n} en retard', { n: summary.late })].filter(Boolean);
   const shown = summary.titles.slice(0, 3).map(x => `• ${x.slice(0, 60)}`).join('\n');
-  return { title: tn(n, 'NoteDock : {n} tâche à traiter', 'NoteDock : {n} tâches à traiter'), body: `${parts.join(' · ')}\n${shown}${n > 3 ? `\n${tn(n - 3, '… et {n} autre', '… et {n} autres')}` : ''}` };
+  return { title: tn(n, 'NoteDak : {n} tâche à traiter', 'NoteDak : {n} tâches à traiter'), body: `${parts.join(' · ')}\n${shown}${n > 3 ? `\n${tn(n - 3, '… et {n} autre', '… et {n} autres')}` : ''}` };
 }

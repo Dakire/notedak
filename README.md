@@ -1,14 +1,16 @@
-# NoteDock
+# NoteDak
+
+> Anciennement **NoteDock**. Les données existantes sont reprises telles quelles : leur dossier garde l'ancien nom.
 
 Notes + tâches + projets dans un panneau **dockable** sur le bord de l'écran (gauche/droite) ou flottant. Local, rapide, sans compte obligatoire.
 
 <p>
-  <img src="docs/images/panneau-clair.png" alt="Panneau NoteDock en thème clair : tâches du jour et notes de couleur" width="230">
+  <img src="docs/images/panneau-clair.png" alt="Panneau NoteDak en thème clair : tâches du jour et notes de couleur" width="230">
   <img src="docs/images/panneau-sombre.png" alt="Le même panneau en thème sombre" width="230">
   <img src="docs/images/agenda.png" alt="Vue Agenda des tâches : en retard, aujourd'hui, demain et jours suivants" width="230">
 </p>
 
-**Fonctions** : page unifiée (tâches + notes), **post-it** (glisser une note hors du panneau), listes à cases, glisser-déposer, Kanban, projets, tags, recherche · bouton « Tout afficher » sur les notes longues · corbeille avec rétention · archivage notes/tâches · tâches récurrentes · modèles · historique des versions · notes chiffrées (mot de passe) · images et pièces jointes · rappels à l'heure avec report · contacts liés aux notes/tâches · rappel quotidien des échéances · synchro **Google Tasks** (tâches), **Google Agenda** (échéances), **Google Drive** (notes en `.md` dans `NoteDock/`) et **Google Contacts** · import **Google Keep** (Takeout) · export JSON / `.zip` (avec pièces jointes) / Markdown · restauration d'une sauvegarde automatique · réservation d'espace écran sous Windows (option) · largeur réglable à la poignée du bord intérieur · plusieurs écrans (écran retenu, « Écran suivant ») · mises à jour automatiques · thèmes clair/sombre/système · **9 langues** (français, anglais, espagnol, allemand, portugais, italien, néerlandais, polonais, russe).
+**Fonctions** : page unifiée (tâches + notes), **post-it** (glisser une note hors du panneau), listes à cases, glisser-déposer, Kanban, projets, tags, recherche · bouton « Tout afficher » sur les notes longues · corbeille avec rétention · archivage notes/tâches · tâches récurrentes · modèles · historique des versions · notes chiffrées (mot de passe) · images et pièces jointes · rappels à l'heure avec report · contacts liés aux notes/tâches · rappel quotidien des échéances · synchro **Google Tasks** (tâches), **Google Agenda** (échéances), **Google Drive** (notes en `.md` dans `NoteDak/`) et **Google Contacts** · import **Google Keep** (Takeout) · export JSON / `.zip` (avec pièces jointes) / Markdown · restauration d'une sauvegarde automatique · réservation d'espace écran sous Windows (option) · largeur réglable à la poignée du bord intérieur · plusieurs écrans (écran retenu, « Écran suivant ») · mises à jour automatiques · thèmes clair/sombre/système · **9 langues** (français, anglais, espagnol, allemand, portugais, italien, néerlandais, polonais, russe).
 
 ## Utilisation
 | | |
@@ -40,17 +42,17 @@ Markdown léger : cases `- [ ]` (cochables sur la carte, = sous-tâches ; databl
 Texte enrichi (boutons de la fiche ou raccourcis) : `**gras**`, `*italique*`, `++souligné++`, `~~barré~~`, `==surligné==` (`=={vert}…==` : vert, bleu, rose), `{rouge}couleur{/}` (rouge, orange, vert, bleu, violet, gris). Le texte reste lisible tel quel (Drive, Keep, export Markdown) et la mise en forme s'affiche sur les cartes.
 
 ## Langues
-Français, anglais, espagnol, allemand, portugais (Brésil), italien, néerlandais, polonais et russe. Au premier lancement, NoteDock prend la langue du système (anglais si elle n'est pas traduite). Les données créées avant la 0.2.21 restent en français. On change de langue dans *Paramètres → Apparence → Langue*, sans redémarrer.
+Français, anglais, espagnol, allemand, portugais (Brésil), italien, néerlandais, polonais et russe. Au premier lancement, NoteDak prend la langue du système (anglais si elle n'est pas traduite). Les données créées avant la 0.2.21 restent en français. On change de langue dans *Paramètres → Apparence → Langue*, sans redémarrer.
 Les mots-clés de saisie (`@dem`, `@today`, `@mañana`…) et de recherche (`is:terminée`, `is:done`, `due:heute`…) de toutes les langues sont compris en même temps.
 Les traductions sont automatiques : les corrections sont bienvenues (dictionnaires dans `src/renderer/js/i18n/`, contrôle avec `node scripts/i18n-keys.js`).
 
 ## Fonctions détaillées
 - **Recherche** sans accents, avec opérateurs : `"phrase exacte"`, `-mot`, `tag:x` / `#x`, `is:archivée` · `is:terminée` · `is:ouverte` · `is:épinglée` (et `-is:…`), `due:<7j` · `due:>3j` · `due:auj` · `due:demain` · `due:retard` · `due:aucune` · `due:AAAA-MM-JJ`. `is:archivée` / `is:terminée` / `is:ouverte` passent outre la vue en cours. Mots trouvés surlignés. **Palette** `Ctrl+K` : commandes et ouverture d'une note ou d'une tâche par son titre.
 - **Paramètres** par catégories (Général, Apparence, Fenêtre & dock, Notes & tâches, Rappels, Google, Données & sauvegardes, Raccourcis, À propos), au clavier (flèches, Début, Fin) ; recherche d'un réglage (`Ctrl+F`) ; aide et valeur par défaut sous chaque réglage ; « Rétablir les valeurs par défaut » par catégorie ; aperçu en direct du thème et de la couleur d'accent. La dernière catégorie ouverte est retenue ; sous 560 px de large, on choisit la catégorie dans une liste (avec sa valeur actuelle), puis « ‹ » y ramène. Accès : menu « ⋯ » du panneau ou `Ctrl+,`.
-- **Déposer des fichiers sur le panneau** (ou *Paramètres → Données → Importer des fichiers…*) : `.md` / `.txt` → une note par fichier (titre : premier `# Titre`, sinon le nom du fichier) ; `.json` ou `.zip` Google Keep → import Keep ; `.json` ou `.zip` de sauvegarde NoteDock → import avec confirmation et résumé. Un seul « Annuler ».
+- **Déposer des fichiers sur le panneau** (ou *Paramètres → Données → Importer des fichiers…*) : `.md` / `.txt` → une note par fichier (titre : premier `# Titre`, sinon le nom du fichier) ; `.json` ou `.zip` Google Keep → import Keep ; `.json` ou `.zip` de sauvegarde NoteDak → import avec confirmation et résumé. Un seul « Annuler ».
 - **Sélection multiple** : `Ctrl+clic`, `Maj+clic` (plage), la case qui apparaît au survol d'une carte, ou `X` au clavier. Barre d'actions : archiver / désarchiver, tags (`urgent -vieux` : ajoute et retire), couleur (notes), supprimer, tout sélectionner. Chaque action groupée s'annule en une fois. Glisser une carte sélectionnée déplace tout le groupe (ordre relatif conservé), aussi vers les puces « Archive » / « Archivées ».
 - **Raccourcis du panneau modifiables** (*Paramètres → Raccourcis*) : cliquer, taper la combinaison ; `Ctrl` ou `Alt` obligatoire dans le panneau, touche seule possible sur une carte ; refus des combinaisons réservées ou déjà prises au même endroit ; désactiver ou rétablir chacun.
-- **Raccourcis globaux personnalisables** : cliquer sur le raccourci, taper la combinaison (au moins deux touches parmi Ctrl, Alt, Maj, ou Ctrl / Alt + F1 à F12) ; refus d'une combinaison déjà utilisée par NoteDock ; si une autre application la tient déjà, l'ancien raccourci est gardé. Chacun peut être désactivé.
+- **Raccourcis globaux personnalisables** : cliquer sur le raccourci, taper la combinaison (au moins deux touches parmi Ctrl, Alt, Maj, ou Ctrl / Alt + F1 à F12) ; refus d'une combinaison déjà utilisée par NoteDak ; si une autre application la tient déjà, l'ancien raccourci est gardé. Chacun peut être désactivé.
 - **Sauvegardes** (*Paramètres → Données & sauvegardes*) : emplacement, taille et date du dernier enregistrement ; liste des sauvegardes automatiques avec **Restaurer** (confirmation, copie « avant restauration » de l'état actuel, annulable avec `Ctrl+Z`). **Export complet en `.zip`** (option « Inclure les pièces jointes ») : `data.json` + `attachments/`, réimportable tel quel.
 - **Google** : assistant en trois étapes (identifiants, connexion, services) avec l'état de chaque service (Tasks, Agenda, Drive, Contacts).
 - **Liens entre notes** : `[[Titre]]` dans le texte (cliquable sur la carte ; une note absente est créée au clic) ; section « Liens » de la fiche avec les **rétroliens**. Autocomplétion du titre après `[[` ; renommer une note met à jour les liens qui la visent (annulable).
@@ -68,7 +70,7 @@ Les traductions sont automatiques : les corrections sont bienvenues (dictionnair
 - **Pièces jointes** (notes et tâches) : images (vignettes, aperçu) et documents courants, 10 Mo max ; collage ou glisser-déposer ; stockage **local** (non synchronisé, hors sauvegardes JSON ; incluses dans l'export `.zip`).
 
 ## Synchronisation Google
-Tâches ↔ Google Tasks, notes ↔ Google Drive (dossier `NoteDock`), échéances → Google Agenda (sens unique, événements « journée entière », ou à l'heure du rappel s'il tombe le jour de l'échéance), contacts en lecture seule, avec **vos propres identifiants OAuth** (aucun serveur intermédiaire) : voir [docs/google-setup.md](docs/google-setup.md).
+Tâches ↔ Google Tasks, notes ↔ Google Drive (dossier `NoteDak`), échéances → Google Agenda (sens unique, événements « journée entière », ou à l'heure du rappel s'il tombe le jour de l'échéance), contacts en lecture seule, avec **vos propres identifiants OAuth** (aucun serveur intermédiaire) : voir [docs/google-setup.md](docs/google-setup.md).
 
 ## Importer Google Keep
 Keep n'a pas d'API publique pour les comptes personnels. Exportez vos notes sur [Google Takeout](https://takeout.google.com/) (produit « Keep »), puis *Paramètres → Données → Importer depuis Keep…* et choisissez le `.zip` (ou les `.json`). Les notes sont converties (listes → cases à cocher, étiquettes → tags, couleur, épinglage, archive) ; la corbeille est ignorée et les doublons sont évités. Annulation possible juste après.
@@ -112,10 +114,10 @@ Données : Windows `%APPDATA%\NoteDock\` · macOS `~/Library/Application Support
 `contextIsolation`, `sandbox`, pas de Node dans la page, CSP stricte (`default-src 'none'`, pas de `unsafe-*`), requêtes réseau des pages bloquées (tout passe par le processus principal), toutes permissions web refusées, secrets Google chiffrés par le trousseau de l'OS (jamais dans `data.json`), notes verrouillées chiffrées en AES-256-GCM (chiffrement dans le processus principal, mot de passe jamais stocké), pièces jointes limitées à des types sûrs (jamais d'exécutable) et vérifiées par leurs octets, navigation / fenêtres / webviews bloqués, IPC limité à notre page et, pour la page principale, à sa fenêtre (les post-it ont un préchargement minimal et ne visent que leur propre note), URLs externes http(s) uniquement, entrée HTML toujours échappée, fuses Electron (`RunAsNode`, `--inspect` désactivés, asar seul).
 
 ## Confidentialité
-- **Aucune télémétrie** : pas de statistiques d'usage, pas de rapport de plantage envoyé, pas de compte NoteDock.
+- **Aucune télémétrie** : pas de statistiques d'usage, pas de rapport de plantage envoyé, pas de compte NoteDak.
 - Vos notes, tâches, pièces jointes et sauvegardes restent dans le dossier de données de **cet ordinateur** (voir plus haut).
 - Ne sortent de la machine que :
-  - les synchronisations **Google** que vous activez (Tasks, Drive, Agenda, Contacts en lecture), directement entre NoteDock et Google, avec vos propres identifiants OAuth ; « Se déconnecter » révoque l'accès ;
+  - les synchronisations **Google** que vous activez (Tasks, Drive, Agenda, Contacts en lecture), directement entre NoteDak et Google, avec vos propres identifiants OAuth ; « Se déconnecter » révoque l'accès ;
   - la **vérification des mises à jour** (version installée seulement) : lecture des Releases GitHub du projet, sans identifiant ni donnée personnelle ;
   - les liens que vous ouvrez vous-même (navigateur, messagerie).
 - La page de l'application n'a aucun accès réseau : toute requête passe par le processus principal, qui n'appelle que les adresses ci-dessus.
@@ -137,6 +139,6 @@ Attention : un nouveau push sur `main` annule la CI du push précédent encore e
 ## Licence
 Copyright (C) 2026 Dakire
 
-NoteDock est un logiciel libre, sous licence **[GNU GPL v3](LICENSE)** (GPL-3.0-only). Vous pouvez l'utiliser, l'étudier, le modifier et le redistribuer. Toute version redistribuée, modifiée ou non, doit rester sous cette même licence, avec son code source. Le logiciel est fourni **sans aucune garantie** (articles 15 et 16 de la licence).
+NoteDak est un logiciel libre, sous licence **[GNU GPL v3](LICENSE)** (GPL-3.0-only). Vous pouvez l'utiliser, l'étudier, le modifier et le redistribuer. Toute version redistribuée, modifiée ou non, doit rester sous cette même licence, avec son code source. Le logiciel est fourni **sans aucune garantie** (articles 15 et 16 de la licence).
 
 Les versions publiées jusqu'à la 0.2.17 restent disponibles sous licence MIT ; la GPL v3 s'applique à partir de la 0.2.18.

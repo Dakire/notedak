@@ -43,7 +43,7 @@ test('store : un save qui REJETTE (IPC refusé) laisse les données à écrire ;
 });
 
 test('sécurité : expéditeur IPC reconnu sous Windows quelle que soit la casse du chemin (c:\\ / C:\\)', () => {
-  const dir = path.join(os.tmpdir(), 'NoteDock', 'build', 'renderer');
+  const dir = path.join(os.tmpdir(), 'NoteDak', 'build', 'renderer');
   const url = pathToFileURL(path.join(dir, 'index.html')).href;
   const swapped = url.replace(/[a-z]/gi, c => (c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase())).replace(/^FILE:/, 'file:');
   assert.ok(isTrustedSender(swapped, dir, 'win32'), 'avant le correctif : toute l’IPC de la page était refusée');

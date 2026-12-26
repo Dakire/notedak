@@ -5,6 +5,11 @@ Règle de versionnement : on incrémente à chaque lot de corrections/fonctionna
 ## Hors version
 - Licence **MIT** (fichier `LICENSE`, champ `license` du `package.json`) ; documentation mise à jour (fonctions détaillées, sécurité, données, publication).
 
+## 0.3.2
+- **NoteDock devient NoteDak** : application, installateurs, textes (9 langues) et noms des fichiers exportés. Rien à refaire : le dossier de données garde son nom (`NoteDock`), la mise à jour remplace l'ancienne version, le lancement au démarrage est repris (Windows) et le dossier Google Drive existant reste utilisé.
+- Dépôt GitHub : `Dakire/notedak` (les anciennes adresses sont redirigées, y compris pour la mise à jour automatique).
+- Tests : unitaires et e2e `lot032` (changement de nom).
+
 ## 0.3.1
 - **Note verrouillée** fermée puis rouverte immédiatement : NoteDock attend la fin du chiffrement avant de la déverrouiller (l'ancien texte pouvait s'afficher, puis écraser la dernière modification).
 - CI : environ deux fois plus rapide (attente inutile à la fermeture des tests supprimée, builds en même temps que les tests).

@@ -6,7 +6,7 @@ import { HOTKEY_DEFAULTS, validHotkey, cleanKeymap } from './keys.js';
 import { t, LANG_IDS } from '../i18n/index.js';
 
 /**
- * Format de données NoteDock.
+ * Format de données NoteDak.
  * - `v` = version du schéma. Toute évolution : incrémenter SCHEMA_VERSION et ajouter
  *   MIGRATIONS[ancienneVersion] = data => nouvelleData (pure, ne jette jamais de données).
  * - Les données plus récentes que l'app sont refusées (mode lecture seule) pour ne jamais
@@ -149,7 +149,7 @@ export function sanitize(raw, inner = false) {
   let fixes = 0;
   const ids = new Set();
   // Les identifiants finissent dans des attributs HTML (data-id, value) : un fichier importé (hostile) ne doit pas
-  // pouvoir y glisser de guillemet ni de balise. Ceux de NoteDock (hexadécimal / base 36) passent tels quels.
+  // pouvoir y glisser de guillemet ni de balise. Ceux de NoteDak (hexadécimal / base 36) passent tels quels.
   const takeId = id => {
     let x = typeof id === 'string' && SAFE_ID.test(id) && !ids.has(id) ? id : (fixes++, uid());
     while (ids.has(x)) x = uid();
@@ -252,12 +252,12 @@ export function createSeed(today = new Date(), lang = 'fr') {
     v: SCHEMA_VERSION, settings: { ...DEFAULT_SETTINGS, lang: LANG_IDS.includes(lang) ? lang : 'fr', stickies: [] },
     notes: [{
       id: uid(), title: t('Bienvenue 👋'), color: 'yellow', pinned: true, archived: false, locked: false, files: [], tags: [t('aide')], remindAt: null, remindFired: false, order: 0, created: at, updated: at, contact: null, fid: null, fname: null, fmd5: null, fhash: null,
-      body: t('NoteDock reste sur le bord de l’écran :\n- **Ctrl+Alt+N** : afficher ou masquer le panneau, depuis n’importe quelle application\n- **Ctrl+K** : chercher une note, une tâche ou une commande\n- **⚙** en haut : position, largeur, thème, raccourcis\n\n## Premiers pas\n- [ ] Écrire une note : champ du bas, puis Entrée (ou Ctrl+N)\n- [ ] Ajouter une tâche : onglet Tâches, puis le champ du bas\n- [ ] Glisser une carte hors du panneau : elle devient un post-it\n- [x] Ouvrir NoteDock\n\nCochez les cases au fil de l’eau, puis supprimez cette note quand vous voulez.')
+      body: t('NoteDak reste sur le bord de l’écran :\n- **Ctrl+Alt+N** : afficher ou masquer le panneau, depuis n’importe quelle application\n- **Ctrl+K** : chercher une note, une tâche ou une commande\n- **⚙** en haut : position, largeur, thème, raccourcis\n\n## Premiers pas\n- [ ] Écrire une note : champ du bas, puis Entrée (ou Ctrl+N)\n- [ ] Ajouter une tâche : onglet Tâches, puis le champ du bas\n- [ ] Glisser une carte hors du panneau : elle devient un post-it\n- [x] Ouvrir NoteDak\n\nCochez les cases au fil de l’eau, puis supprimez cette note quand vous voulez.')
     }],
     projects: [{ id: pid, name: t('Personnel'), color: 'blue', ...gfields({}) }],
     gknown: [], trash: [], templates: [], history: {}, cknown: [],
     tasks: [{
-      id: uid(), title: t('Découvrir NoteDock'), desc: t('- [ ] Cocher la case ronde pour terminer une tâche\n- [ ] Ouvrir la tâche pour lui donner une échéance ou un rappel'),
+      id: uid(), title: t('Découvrir NoteDak'), desc: t('- [ ] Cocher la case ronde pour terminer une tâche\n- [ ] Ouvrir la tâche pour lui donner une échéance ou un rappel'),
       project: pid, status: 'todo', prio: 2, due: ymd(today), tags: [t('aide')], order: 0, created: at, updated: at, completedAt: null, contact: null, archived: false, pinned: false, repeat: null, remindAt: null, remindFired: false, files: [], calId: null, calHash: null, ...gfields({})
     }]
   };

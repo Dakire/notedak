@@ -13,7 +13,7 @@ const TIMEOUT_MS = 30000;
 const b64url = b => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
 // textes traduits dans la langue de l'interface (titre et message : constantes, sans donnée extérieure)
-const PAGE = (title, msg) => `<!doctype html><meta charset="utf-8"><title>NoteDock</title><body style="font:16px system-ui;margin:12vh auto;max-width:28em;text-align:center"><h2>${tr(title)}</h2><p>${tr(msg)}</p>`;
+const PAGE = (title, msg) => `<!doctype html><meta charset="utf-8"><title>NoteDak</title><body style="font:16px system-ui;margin:12vh auto;max-width:28em;text-align:center"><h2>${tr(title)}</h2><p>${tr(msg)}</p>`;
 
 /**
  * Connexion OAuth « application de bureau » (redirection loopback + PKCE) et jetons Google.
@@ -109,17 +109,17 @@ function createGoogleAuth({ dir, fetch = globalThis.fetch, safeStorage, openExte
         const reply = (code, title, msg) => { res.writeHead(code, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(PAGE(title, msg)); };
         if (u.searchParams.get('state') !== state) { reply(400, 'Lien invalide', 'Cette demande ne correspond pas à une connexion en cours.'); return; }
         const err = u.searchParams.get('error'), code = u.searchParams.get('code');
-        if (err || !code) { reply(400, 'Connexion refusée', 'Vous pouvez fermer cet onglet et réessayer depuis NoteDock.'); finish(new Error(err === 'access_denied' ? 'Autorisation refusée' : `Connexion Google impossible (${err || 'code manquant'})`)); return; }
+        if (err || !code) { reply(400, 'Connexion refusée', 'Vous pouvez fermer cet onglet et réessayer depuis NoteDak.'); finish(new Error(err === 'access_denied' ? 'Autorisation refusée' : `Connexion Google impossible (${err || 'code manquant'})`)); return; }
         try {
           const t = await tokenRequest({ client_id: clientId, client_secret: secrets.clientSecret, code, code_verifier: verifier, redirect_uri: `http://127.0.0.1:${server.address().port}/callback`, grant_type: 'authorization_code' });
-          if (!t.refresh_token) throw new Error('Google n’a pas fourni de jeton durable : retirez NoteDock de votre compte Google (myaccount.google.com/permissions) puis réessayez');
+          if (!t.refresh_token) throw new Error('Google n’a pas fourni de jeton durable : retirez NoteDak de votre compte Google (myaccount.google.com/permissions) puis réessayez');
           secrets.refreshToken = t.refresh_token; secrets.email = emailOf(t.id_token); secrets.scope = String(t.scope || '');
           access = { token: t.access_token, expiry: now() + (t.expires_in || 3600) * 1000 };
           persist();
-          reply(200, 'NoteDock est connecté ✓', 'Vous pouvez fermer cet onglet et revenir à l’application.');
+          reply(200, 'NoteDak est connecté ✓', 'Vous pouvez fermer cet onglet et revenir à l’application.');
           finish(null, status());
         } catch (e) {
-          reply(500, 'Échec de la connexion', 'Retournez dans NoteDock pour voir le détail.');
+          reply(500, 'Échec de la connexion', 'Retournez dans NoteDak pour voir le détail.');
           finish(e);
         }
       });

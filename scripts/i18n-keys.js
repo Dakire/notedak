@@ -42,7 +42,7 @@ function collect(dir = root) {
     for (const m of src.matchAll(/\s(?:title|placeholder|aria-label)="([^"]+)"/g)) keys.set(decode(m[1]), rel);
     for (const m of src.matchAll(/<(\w+)[^>]*\sdata-i18n(?=[\s>])[^>]*>([^<]+)</g)) if (m[2].trim()) keys.set(decode(m[2].trim()), rel);
   }
-  keys.delete('NoteDock');
+  keys.delete('NoteDak');
   return { keys, plurals };
 }
 

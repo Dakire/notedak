@@ -4,7 +4,7 @@ import { tn } from '../i18n/index.js';
 
 /**
  * Import Google Keep (export Google Takeout : un fichier .json par note).
- * Pur : prend les textes JSON, renvoie des notes NoteDock. Les notes à la corbeille sont ignorées.
+ * Pur : prend les textes JSON, renvoie des notes NoteDak. Les notes à la corbeille sont ignorées.
  */
 
 const COLOR_MAP = { RED: 'pink', PINK: 'pink', ORANGE: 'yellow', YELLOW: 'yellow', GREEN: 'green', TEAL: 'green', BLUE: 'blue', CERULEAN: 'blue', PURPLE: 'purple', BROWN: 'gray', GRAY: 'gray', DEFAULT: 'yellow', WHITE: 'yellow' };
@@ -12,7 +12,7 @@ const slug = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g, '-').slic
 const usec = (v, def) => { const n = Number(v) / 1000; return Number.isFinite(n) && n > 0 ? Math.round(n) : def; };
 const norm = s => String(s ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
 
-/** Un export Keep -> note NoteDock, ou null (corbeille / JSON qui n'en est pas un). */
+/** Un export Keep -> note NoteDak, ou null (corbeille / JSON qui n'en est pas un). */
 export function parseKeepNote(text, now = Date.now()) {
   let k;
   try { k = JSON.parse(text); } catch { return null; }

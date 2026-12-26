@@ -56,7 +56,7 @@ test('raccourcis globaux : conflits (l’autre raccourci global, un raccourci du
   const s = { ...DEFAULT_SETTINGS };
   assert.match(hotkeyConflict('Ctrl+Alt+Q', 'hotkeyShow', s), /Capture rapide/);
   assert.equal(hotkeyConflict('Ctrl+Alt+N', 'hotkeyShow', s), ''); // sa propre valeur
-  assert.match(hotkeyConflict('Ctrl+Shift+Z', 'hotkeyQuick', s), /dans NoteDock.*Rétablir/);
+  assert.match(hotkeyConflict('Ctrl+Shift+Z', 'hotkeyQuick', s), /dans NoteDak.*Rétablir/);
   assert.equal(hotkeyConflict('Ctrl+Alt+K', 'hotkeyQuick', s), '');
   assert.equal(hotkeyConflict('', 'hotkeyQuick', { ...s, hotkeyShow: '' }), '');
   assert.equal(hotkeyLabel('Ctrl+Shift+Space'), 'Ctrl+Maj+Espace');

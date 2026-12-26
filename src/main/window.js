@@ -256,7 +256,7 @@ function createWindowManager({ BrowserWindow, screen, logger, paths, initial, on
     const place = home ? { x: Math.round(home.workArea.x + (home.workArea.width - 400) / 2), y: Math.round(home.workArea.y + Math.max(0, (home.workArea.height - 700) / 2)) } : {};
     win = new BrowserWindow({
       width: 400, height: 700, ...place, minWidth: dockGeo.MIN_WIDTH, minHeight: dockGeo.MIN_HEIGHT,
-      frame: false, show: false, maximizable: false, fullscreenable: false, backgroundColor: '#16181d', title: 'NoteDock', icon: paths.icon,
+      frame: false, show: false, maximizable: false, fullscreenable: false, backgroundColor: '#16181d', title: 'NoteDak', icon: paths.icon,
       webPreferences: {
         preload: paths.preload, contextIsolation: true, nodeIntegration: false, sandbox: true,
         webSecurity: true, allowRunningInsecureContent: false, spellcheck: true, devTools: !!devTools

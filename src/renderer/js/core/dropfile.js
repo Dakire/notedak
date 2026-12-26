@@ -14,7 +14,7 @@ export function fileKind(name) {
   return null;
 }
 
-/** Contenu d'un .json : 'backup' (sauvegarde NoteDock), 'keep' (note Google Keep), ou null. */
+/** Contenu d'un .json : 'backup' (sauvegarde NoteDak), 'keep' (note Google Keep), ou null. */
 export function jsonKind(text) {
   let v;
   try { v = JSON.parse(text); } catch { return null; }

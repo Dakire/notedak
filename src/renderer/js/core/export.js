@@ -2,7 +2,7 @@ import { ymd } from './dates.js';
 import { t } from '../i18n/index.js';
 
 export function toMarkdown(state, today = new Date()) {
-  const out = [`# NoteDock — ${t('export')} ${ymd(today)}`, '', `## ${t('Tâches')}`, ''];
+  const out = [`# NoteDak — ${t('export')} ${ymd(today)}`, '', `## ${t('Tâches')}`, ''];
   const groups = [[null, t('Boîte de réception')], ...state.projects.map(p => [p.id, p.name])];
   for (const [pid, name] of groups) {
     const ts = state.tasks.filter(x => (x.project || null) === pid);
