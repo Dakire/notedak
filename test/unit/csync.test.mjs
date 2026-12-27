@@ -27,13 +27,14 @@ test('agenda : création, modification, retrait à la fin de la tâche, recréat
   const api = fakeApi();
   let r = await mergeCalendar({ tasks: [task()], cknown: [] }, api);
   assert.equal(r.stats.created, 1); const [t] = r.work.tasks; assert.equal(t.calId, 'E1'); assert.deepEqual(r.work.cknown, ['E1']);
-  r = await mergeCalendar({ tasks: [t], cknown: r.work.cknown }, api); assert.deepEqual(api.calls, ['insert']); // rien à faire : aucun appel
+  r = await mergeCalendar({ tasks: [t], cknown: r.work.cknown }, api); assert.deepEqual(api.calls, ['insert']); assert.equal(r.stats.created, 0); // rien à faire : aucun appel
   const moved = { ...t, due: '2027-01-05' };
   r = await mergeCalendar({ tasks: [moved], cknown: ['E1'] }, api); assert.equal(r.stats.updated, 1);
   assert.deepEqual(api.events.get('E1').start, { date: '2027-01-05' });
   api.events.delete('E1'); // l'utilisateur supprime l'événement dans Agenda
   r = await mergeCalendar({ tasks: [r.work.tasks[0]], cknown: ['E1'] }, api); assert.equal(r.stats.created, 0); // tâche inchangée : aucun appel, l'événement n'est pas relu
-  r = await mergeCalendar({ tasks: [{ ...r.work.tasks[0], due: '2027-02-01' }], cknown: ['E1'] }, api); // la tâche change : le patch échoue (410) -> recréation assert.equal(r.work.tasks[0].calId, 'E2'); assert.deepEqual(r.work.cknown, ['E2']);
+  r = await mergeCalendar({ tasks: [{ ...r.work.tasks[0], due: '2027-02-01' }], cknown: ['E1'] }, api); // la tâche change : le patch échoue (410) -> recréation
+  assert.equal(r.work.tasks[0].calId, 'E2'); assert.deepEqual(r.work.cknown, ['E2']);
   const done = { ...r.work.tasks[0], status: 'done' };
   r = await mergeCalendar({ tasks: [done], cknown: ['E2'] }, api);
   assert.equal(api.events.size, 0); assert.equal(r.work.tasks[0].calId, null); assert.deepEqual(r.work.cknown, []);

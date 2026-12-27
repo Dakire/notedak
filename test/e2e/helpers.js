@@ -36,7 +36,7 @@ const readData = dir => JSON.parse(fs.readFileSync(path.join(dir, 'data.json'), 
  *  la dernière est renvoyée si le délai expire. */
 const waitFor = async (fn, ms = 8000) => {
   const end = Date.now() + ms;
-  let last = null;
+  let last;
   for (;;) {
     try { const v = await fn(); if (v) return v; last = null; } catch (e) { last = e; }
     if (Date.now() > end) throw last || new Error('timeout waitFor');

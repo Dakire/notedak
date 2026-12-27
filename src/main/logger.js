@@ -10,7 +10,7 @@ function createLogger(dir, { echo = false } = {}) {
   try { fs.mkdirSync(dir, { recursive: true }); } catch { /* ignoré */ }
 
   function write(level, args) {
-    const msg = args.map(a => (a instanceof Error ? `${a.message}\n${a.stack}` : typeof a === 'string' ? a : safeJson(a))).join(' ');
+    const msg = args.map(a => (a instanceof Error ? `${a.message}\n${a.stack}${a.cause ? `\nCause : ${a.cause.code || a.cause.name || ''} ${a.cause.message || a.cause}` : ''}` : typeof a === 'string' ? a : safeJson(a))).join(' ');
     const line = `${new Date().toISOString()} ${level.padEnd(5)} ${msg}\n`;
     try {
       try { if (fs.statSync(file).size > MAX_BYTES) fs.renameSync(file, file + '.1'); } catch { /* pas encore de fichier */ }

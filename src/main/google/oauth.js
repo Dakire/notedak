@@ -149,8 +149,8 @@ function createGoogleAuth({ dir, fetch = globalThis.fetch, safeStorage, openExte
       access = { token: t.access_token, expiry: now() + (t.expires_in || 3600) * 1000 };
       return access.token;
     } catch (e) {
-      if (e.code === 'invalid_grant') { secrets.refreshToken = ''; secrets.email = ''; secrets.scope = ''; access = null; persist(); throw new Error('Accès Google révoqué : reconnectez-vous'); }
-      if (e.name === 'TimeoutError' || e instanceof TypeError) throw new Error('Google injoignable (réseau) : nouvel essai plus tard');
+      if (e.code === 'invalid_grant') { secrets.refreshToken = ''; secrets.email = ''; secrets.scope = ''; access = null; persist(); throw new Error('Accès Google révoqué : reconnectez-vous', { cause: e }); }
+      if (e.name === 'TimeoutError' || e instanceof TypeError) throw new Error('Google injoignable (réseau) : nouvel essai plus tard', { cause: e });
       throw e;
     }
   }

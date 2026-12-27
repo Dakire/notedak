@@ -29,7 +29,7 @@ function createHttp({ fetch = globalThis.fetch, getToken, base, wait = sleep, re
       } catch (e) {
         if (!isNetworkError(e)) throw e;
         if (method !== 'POST' && attempt < retries) { await wait(500 * 2 ** attempt); continue; }
-        throw new Error(`${label} : ${e.name === 'TimeoutError' ? 'délai dépassé' : 'connexion impossible (réseau)'}`);
+        throw new Error(`${label} : ${e.name === 'TimeoutError' ? 'délai dépassé' : 'connexion impossible (réseau)'}`, { cause: e });
       }
       if (res.status === 401 && !refreshed) { refreshed = true; attempt--; continue; }
       if (res.status === 204) return null;

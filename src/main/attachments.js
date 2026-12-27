@@ -104,7 +104,7 @@ function createAttachments({ dir, nativeImage, shell, logger }) {
       const drop = new Set(ids.filter(x => typeof x === 'string' && ID.test(x)));
       for (const x of referenced) drop.delete(x);
       if (!drop.size) return 0;
-      let removed = 0, names = [];
+      let removed = 0, names;
       try { names = fs.readdirSync(root); } catch { return 0; }
       for (const f of names) {
         if (!drop.has(f.split('.')[0]) || f.endsWith('.tmp')) continue;
@@ -117,7 +117,7 @@ function createAttachments({ dir, nativeImage, shell, logger }) {
       if (!Array.isArray(referenced)) return 0; // liste invalide : on ne supprime rien
       const keep = new Set(referenced.filter(x => typeof x === 'string' && ID.test(x)));
       let removed = 0;
-      let names = [];
+      let names;
       try { names = fs.readdirSync(root); } catch { return 0; }
       for (const f of names) {
         const id = f.split('.')[0];

@@ -87,7 +87,7 @@ function multi(v, a, b, kind, color) {
   const text = lines.map(l => {
     if (!l.body.trim()) return l.pre + l.body + l.tail;
     const w = wrapped(l.body, kind);
-    let body = l.body;
+    let body;
     if (all || (kind === 'color' && !color)) body = w ? w.inner : l.body;
     else { const [op, cl] = markers(kind, color); body = op + (w ? w.inner : l.body) + cl; }
     return l.pre + body + l.tail;

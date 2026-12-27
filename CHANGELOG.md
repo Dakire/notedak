@@ -5,6 +5,11 @@ Règle de versionnement : on incrémente à chaque lot de corrections/fonctionna
 ## Hors version
 - Licence **MIT** (fichier `LICENSE`, champ `license` du `package.json`) ; documentation mise à jour (fonctions détaillées, sécurité, données, publication).
 
+## 0.3.5
+- **Journal technique** : quand NoteDak affiche un message simplifié (disque plein, fichier verrouillé, réseau…), l’erreur d’origine est maintenant notée dans le journal.
+- Outils de développement : ESLint 10.17.0, esbuild 0.28.2, globals 17.15.1, playwright-core 1.66.1 ; code mis en conformité avec les nouvelles règles, sans en désactiver.
+- Tests : unitaires `lot035` (cause notée dans le journal) ; deux vérifications de la synchronisation Google Agenda, restées dans un commentaire, sont de nouveau exécutées.
+
 ## 0.3.4
 - **koffi 3.5.1** (au lieu de 3.4.0), la liaison Windows qui réserve la place du panneau : fuite mémoire et plantage rare corrigés. Aucun changement dans NoteDak.
 - Tests : unitaires `lot034` (vraie liaison Windows, jusqu’ici seulement imitée dans les tests).

@@ -38,7 +38,7 @@ function readZip(buf, { filter = () => true, limits = LIMITS } = {}) {
     if (method === 0) data = raw;
     else if (method === 8) {
       try { data = zlib.inflateRawSync(raw, { maxOutputLength: budget }); } catch (e) {
-        if (e && e.code !== 'ERR_BUFFER_TOO_LARGE') throw new Error('Archive ZIP corrompue');
+        if (e && e.code !== 'ERR_BUFFER_TOO_LARGE') throw new Error('Archive ZIP corrompue', { cause: e });
         if (budget < limits.perEntry) throw tooBig();
         continue; // l'archive mentait sur la taille d'un fichier : ignoré, comme un fichier annoncé énorme
       }

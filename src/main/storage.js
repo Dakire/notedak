@@ -109,7 +109,7 @@ function createStorage(dir, { logger = null, now = Date.now, fsp = fs.promises, 
     if (!isValid(text)) throw new Error('Sauvegarde illisible');
     await queue; // aucune écriture en cours pendant la copie
     await fsp.mkdir(backups, { recursive: true });
-    try { await fsp.copyFile(file, path.join(backups, `avant-restauration-${preStamp(now())}.json`)); } catch (e) { if (e.code !== 'ENOENT') throw new Error('Copie de l’état actuel impossible : restauration annulée'); }
+    try { await fsp.copyFile(file, path.join(backups, `avant-restauration-${preStamp(now())}.json`)); } catch (e) { if (e.code !== 'ENOENT') throw new Error('Copie de l’état actuel impossible : restauration annulée', { cause: e }); }
     for (const old of preFiles().slice(KEEP_PRE)) await fsp.rm(path.join(backups, old), { force: true });
     return text;
   }
@@ -123,7 +123,7 @@ function createStorage(dir, { logger = null, now = Date.now, fsp = fs.promises, 
     for (let i = 0; ; i++) {
       try { return fs.readFileSync(file, 'utf8'); } catch (e) {
         if (e.code === 'ENOENT') return null;
-        if (!TRANSIENT.has(e.code) || i >= RENAME_WAITS.length) throw new Error(`Fichier de données inaccessible (${e.code || e.message})`);
+        if (!TRANSIENT.has(e.code) || i >= RENAME_WAITS.length) throw new Error(`Fichier de données inaccessible (${e.code || e.message})`, { cause: e });
         Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, RENAME_WAITS[i]); // lecture de démarrage : attente synchrone courte
       }
     }
@@ -207,8 +207,8 @@ function createStorage(dir, { logger = null, now = Date.now, fsp = fs.promises, 
       await renameWithRetry(tmp, file);
     } catch (e) {
       try { await fs.promises.rm(tmp, { force: true }); } catch { /* ignoré */ }
-      if (e.code === 'ENOSPC') throw new Error('Disque plein : libérez de l’espace');
-      if (TRANSIENT.has(e.code)) throw new Error('Fichier de données verrouillé par un autre programme (antivirus ?)');
+      if (e.code === 'ENOSPC') throw new Error('Disque plein : libérez de l’espace', { cause: e });
+      if (TRANSIENT.has(e.code)) throw new Error('Fichier de données verrouillé par un autre programme (antivirus ?)', { cause: e });
       throw e;
     }
   }

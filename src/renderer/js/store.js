@@ -38,7 +38,7 @@ const seed = () => { const lang = detectLang(); setLang(lang); return createSeed
 /** Charge l'état. Renvoie des infos pour l'UI : { recovered, source, newer, unreadable, fixes, first }. */
 export async function load() {
   const info = { recovered: false, source: null, newer: null, unreadable: false, fixes: 0, first: false };
-  let res = null;
+  let res;
   // Un échec de lecture n'est JAMAIS une première exécution : écrire les données d'exemple écraserait le vrai fichier.
   try { res = await api.load(); } catch (e) { res = { text: null, error: String((e && e.message) || e) }; }
   if (res && res.error && !res.text) {
