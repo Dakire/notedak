@@ -5,6 +5,10 @@ Règle de versionnement : on incrémente à chaque lot de corrections/fonctionna
 ## Hors version
 - Licence **MIT** (fichier `LICENSE`, champ `license` du `package.json`) ; documentation mise à jour (fonctions détaillées, sécurité, données, publication).
 
+## 0.3.4
+- **koffi 3.5.1** (au lieu de 3.4.0), la liaison Windows qui réserve la place du panneau : fuite mémoire et plantage rare corrigés. Aucun changement dans NoteDak.
+- Tests : unitaires `lot034` (vraie liaison Windows, jusqu’ici seulement imitée dans les tests).
+
 ## 0.3.3
 - **Electron 45.8.2** (au lieu de 45.6.1) : Chromium 156.0.8078.159, Node.js 24.24.0 et 215 correctifs repris de Chromium et de ses composants. Aucun changement dans NoteDak.
 
